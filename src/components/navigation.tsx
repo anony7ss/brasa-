@@ -101,8 +101,7 @@ export function AdaptiveNavbar() {
         const topColor = resolveBg(topRegion);
         const bottomColor = resolveBg(bottomRegion);
         document.querySelector('meta[name="theme-color"]')?.setAttribute("content", topColor);
-        document.documentElement.style.backgroundColor = topColor;
-        document.body.style.backgroundColor = bottomColor;
+        document.documentElement.style.backgroundColor = bottomColor;
       });
     };
 
