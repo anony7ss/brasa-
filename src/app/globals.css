@@ -195,10 +195,12 @@ input:focus, input:focus-visible, textarea:focus, textarea:focus-visible, select
 .footer-wordmark span { display: inline-block; transition: transform .7s var(--ease-out), color .3s; }
 .footer-wordmark span:hover { transform: translateY(-15px) rotate(-6deg); color: var(--color-red); }
 .footer-wordmark svg { width: .19em; margin-left: .04em; }
-.footer-info-grid { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px 40px; padding: 18px 0 22px; border-top: 1px solid #fff3db22; }
-.footer-info-card { min-width: 160px; }
-.footer-info-card span { display: block; font-size: 9px; font-weight: 700; letter-spacing: .16em; color: var(--color-yellow); margin-bottom: 4px; opacity: .9; }
-.footer-info-card p { font-size: 13px; line-height: 1.4; opacity: .92; }
+.footer-info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 20px 36px; padding: 22px 88px 26px 0; border-top: 1px solid #fff3db22; }
+.footer-info-card { min-width: 0; }
+.footer-info-card span { display: block; font-size: 9px; font-weight: 700; letter-spacing: .16em; color: var(--color-yellow); margin-bottom: 6px; opacity: .9; }
+.footer-info-card p { font-size: 13px; line-height: 1.45; opacity: .92; overflow-wrap: anywhere; }
+.footer-info-links { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; line-height: 1.45; opacity: .92; }
+.footer-info-links a { overflow-wrap: anywhere; }
 .footer-info-card a:hover { color: var(--color-yellow); text-decoration: underline; }
 .footer-bottom { display: flex; align-items: center; justify-content: space-between; gap: 24px; font-size: 12px; padding: 20px 88px 0 0; border-top: 1px solid #fff3db2e; }
 .footer-bottom > div { display: flex; align-items: center; flex-wrap: wrap; gap: 22px; }
@@ -608,6 +610,7 @@ input[type="radio"], input[type="checkbox"] { accent-color: var(--color-wine); w
   .footer-nav { flex-wrap: wrap; gap: 20px 26px; font-size: 12px; }
   .top-button { margin-left: 0; }
   .footer-wordmark { font-size: 19.5vw; padding-block: 25px; }
+  .footer-info-grid { grid-template-columns: 1fr; gap: 18px; padding: 18px 0 22px; }
   .footer-bottom { flex-wrap: wrap; gap: 14px 18px; font-size: 11px; padding: 18px 0 70px; }
   .footer-contact { display: block; font-size: 11px; }
   .footer-contact > * { display: block; margin-bottom: 10px; }
