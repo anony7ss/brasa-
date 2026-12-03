@@ -8,6 +8,11 @@ function formatPhone(raw: string) {
     const num = raw.slice(4);
     return `(${ddd}) ${num.slice(0, -4)}-${num.slice(-4)}`;
   }
+  if (/^\d{10,11}$/.test(raw)) {
+    const ddd = raw.slice(0, 2);
+    const num = raw.slice(2);
+    return `(${ddd}) ${num.slice(0, -4)}-${num.slice(-4)}`;
+  }
   return `+${raw}`;
 }
 export function AnimatedFooter() {

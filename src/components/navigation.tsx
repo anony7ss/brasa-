@@ -89,6 +89,20 @@ export function AdaptiveNavbar() {
         const regions = Array.from(document.querySelectorAll<HTMLElement>("[data-nav-tone]"));
         const current = regions.find((section) => { const box = section.getBoundingClientRect(); return box.top <= 60 && box.bottom > 60; });
         setTone(current?.dataset.navTone || "dark");
+
+        const topRegion = regions.find((section) => { const box = section.getBoundingClientRect(); return box.top <= 16 && box.bottom > 16; }) || regions[0];
+        const bottomY = window.innerHeight - 16;
+        const bottomRegion = regions.find((section) => { const box = section.getBoundingClientRect(); return box.top <= bottomY && box.bottom > bottomY; }) || regions[regions.length - 1];
+        const resolveBg = (el?: HTMLElement) => {
+          if (!el) return "#fff3db";
+          const bg = getComputedStyle(el).backgroundColor;
+          return bg && bg !== "rgba(0, 0, 0, 0)" && bg !== "transparent" ? bg : "#fff3db";
+        };
+        const topColor = resolveBg(topRegion);
+        const bottomColor = resolveBg(bottomRegion);
+        document.querySelector('meta[name="theme-color"]')?.setAttribute("content", topColor);
+        document.documentElement.style.backgroundColor = topColor;
+        document.body.style.backgroundColor = bottomColor;
       });
     };
 
