@@ -100,8 +100,15 @@ export function AdaptiveNavbar() {
         };
         const topColor = resolveBg(topRegion);
         const bottomColor = resolveBg(bottomRegion);
-        document.querySelector('meta[name="theme-color"]')?.setAttribute("content", topColor);
-        document.documentElement.style.backgroundColor = bottomColor;
+        let meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+        if (!meta) {
+          meta = document.createElement("meta");
+          meta.name = "theme-color";
+          document.head.appendChild(meta);
+        }
+        meta.content = topColor;
+        document.documentElement.style.backgroundColor = topColor;
+        document.body.style.backgroundColor = bottomColor;
       });
     };
 
