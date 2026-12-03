@@ -8,6 +8,7 @@ import { SmoothScrollProvider, AnimatedPreloader } from "@/components/motion-sys
 import { AdaptiveNavbar } from "@/components/navigation";
 import { AnimatedFooter } from "@/components/footer";
 import { CartDrawer } from "@/components/cart-drawer";
+import ThemeColor from "@/components/theme-color";
 import "./globals.css";
 const display = localFont({ src: "../fonts/chango-latin-400-normal.woff2", variable: "--font-display", display: "swap", weight: "400" });
 const sans = Bricolage_Grotesque({ subsets: ["latin"], weight: ["500", "600", "700"], variable: "--font-body", display: "swap" });
@@ -20,8 +21,8 @@ export const metadata: Metadata = {
   robots: brand.siteUrl ? { index: true, follow: true } : { index: false, follow: false },
   twitter: { card: "summary_large_image" },
 };
-export const viewport: Viewport = { width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#e73525" };
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const schema = brand.siteUrl && brand.address ? { "@context": "https://schema.org", "@type": "Restaurant", name: brand.name, url: brand.siteUrl, servesCuisine: "Hambúrgueres", menu: `${brand.siteUrl}/cardapio`, address: { "@type": "PostalAddress", streetAddress: brand.address, ...(brand.city ? { addressLocality: brand.city } : {}) }, ...(brand.whatsapp ? { telephone: `+${brand.whatsapp}` } : {}) } : null;
-  return <html lang="pt-BR" data-scroll-behavior="smooth" className={`${display.variable} ${sans.variable}`} suppressHydrationWarning><body><script dangerouslySetInnerHTML={{ __html: `(function(){try{var p=localStorage.getItem("brasa:motion");var m=p==="full"?"full":p==="reduce"?"reduce":(matchMedia("(prefers-reduced-motion: reduce)").matches?"reduce":"full");document.documentElement.dataset.motion=m;}catch(e){document.documentElement.dataset.motion="full";}})();` }}/><a href="#main" className="skip-link">Pular para o conteúdo</a><CartProvider><TransitionProvider><SmoothScrollProvider><AdaptiveNavbar/><main id="main" tabIndex={-1}>{children}</main><AnimatedFooter/></SmoothScrollProvider><CartDrawer/><AnimatedPreloader/></TransitionProvider></CartProvider>{schema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }}/>}</body></html>;
+  return <html lang="pt-BR" data-scroll-behavior="smooth" className={`${display.variable} ${sans.variable}`} suppressHydrationWarning><body><script dangerouslySetInnerHTML={{ __html: `(function(){try{var p=localStorage.getItem("brasa:motion");var m=p==="full"?"full":p==="reduce"?"reduce":(matchMedia("(prefers-reduced-motion: reduce)").matches?"reduce":"full");document.documentElement.dataset.motion=m;}catch(e){document.documentElement.dataset.motion="full";}})();` }}/><ThemeColor/><a href="#main" className="skip-link">Pular para o conteúdo</a><CartProvider><TransitionProvider><SmoothScrollProvider><AdaptiveNavbar/><main id="main" tabIndex={-1}>{children}</main><AnimatedFooter/></SmoothScrollProvider><CartDrawer/><AnimatedPreloader/></TransitionProvider></CartProvider>{schema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }}/>}</body></html>;
 }

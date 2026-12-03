@@ -21,7 +21,7 @@ const pillars = [
 export default function IngredientsPage() {
   return (
     <>
-      <section className="ingredients-intro" data-nav-tone="dark">
+      <section className="ingredients-intro" data-nav-tone="dark" data-theme-color="#ffdc74">
         <div className="ingredients-intro-copy">
           <h1 data-split>Por dentro<br />é ainda <em>melhor.</em></h1>
           <p>A graça está no encontro. Texturas, temperaturas e sabores que se completam entre dois pães.</p>
@@ -46,7 +46,7 @@ export default function IngredientsPage() {
         <IngredientStory full />
       </div>
 
-      <section className="ingredient-pillars section-padding" data-nav-tone="dark">
+      <section className="ingredient-pillars section-padding" data-nav-tone="dark" data-theme-color="#fff3db">
         <div className="pillars-head">
           <h2 data-split>O detalhe<br />faz a <em>mordida.</em></h2>
           <TransitionLink href="/cardapio" className="button button-red">Ver todos os burgers <ArrowIcon /></TransitionLink>

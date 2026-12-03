@@ -54,7 +54,7 @@ const sections = [
 export default function PrivacyPage() {
   return (
     <>
-      <section className="legal-hero tone-wine" data-nav-tone="light">
+      <section className="legal-hero tone-wine" data-nav-tone="light" data-theme-color="#471c24">
         <div className="legal-hero-inner">
           <h1>Política de <em>privacidade.</em></h1>
           <p>Informação clara sobre como o site {brand.name} trata seus dados durante a escolha do pedido e no atendimento.</p>
@@ -67,7 +67,7 @@ export default function PrivacyPage() {
         <OrganicDivider />
       </section>
 
-      <section className="legal-body section-padding" data-nav-tone="dark">
+      <section className="legal-body section-padding" data-nav-tone="dark" data-theme-color="#fff3db">
         <div className="legal-grid">
           {sections.map((section) => (
             <article key={section.title} className="legal-card" data-reveal>

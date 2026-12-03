@@ -252,7 +252,7 @@ export function IngredientStory({ full = false }: { full?: boolean }) {
     });
     return () => mm.revert();
   }, { scope: root, dependencies: [enabled], revertOnUpdate: true });
-  return <section className={`ingredient-story ${full ? "full-story" : ""}`} ref={root} data-nav-tone="light">
+  return <section className={`ingredient-story ${full ? "full-story" : ""}`} ref={root} data-nav-tone="light" data-theme-color="#471c24">
     <div className="ingredient-heading"><h2 data-split>O sabor tem<br /><em>camadas.</em></h2><p>Cada uma faz a sua parte.<br />Juntas, fazem você voltar.</p></div>
     <div className="ingredient-stack">{layers.map((layer) => <div className="ingredient-row" key={layer.kind}><div className="ingredient-piece"><IngredientDrawing kind={layer.kind} /></div><div className="ingredient-caption"><h3>{layer.name}</h3><p>{layer.text}</p></div></div>)}</div>
     <StarIcon className="ingredient-star" />

@@ -13,7 +13,7 @@ export const metadata = pageMetadata(
 export default function MenuPage() {
   return (
     <>
-      <section className="menu-hero" data-nav-tone="light">
+      <section className="menu-hero" data-nav-tone="light" data-theme-color="#471c24">
         <div className="menu-hero-copy">
           <h1 data-split>Fome de<br /><em>quê?</em></h1>
           <p>Escolha o seu, capriche nos extras e deixe o resto com a brasa.</p>

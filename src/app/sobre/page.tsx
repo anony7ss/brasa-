@@ -20,7 +20,7 @@ const values = [
 export default function AboutPage() {
   return (
     <>
-      <section className="about-hero" data-nav-tone="light">
+      <section className="about-hero" data-nav-tone="light" data-theme-color="#e73525">
         <div className="about-hero-copy">
           <h1 data-split>Tem brasa.<br />Tem <em>alma.</em></h1>
           <p>Um burger na mão. Uma boa conversa na mesa. É disso que a gente gosta.</p>
@@ -34,7 +34,7 @@ export default function AboutPage() {
 
       <FlavorStrip />
 
-      <section className="manifesto section-padding" data-nav-tone="dark">
+      <section className="manifesto section-padding" data-nav-tone="dark" data-theme-color="#fff3db">
         <div className="manifesto-photo" data-parallax>
           <Image
             src="/images/editorial-burger.webp"
@@ -55,7 +55,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="brand-values section-padding" data-nav-tone="light">
+      <section className="brand-values section-padding" data-nav-tone="light" data-theme-color="#471c24">
         <div className="values-head">
           <h2 data-split>Poucas regras.<br /><em>Muito sabor.</em></h2>
         </div>

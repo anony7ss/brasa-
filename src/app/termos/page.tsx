@@ -52,7 +52,7 @@ const sections = [
 export default function TermsPage() {
   return (
     <>
-      <section className="legal-hero tone-yellow" data-nav-tone="dark">
+      <section className="legal-hero tone-yellow" data-nav-tone="dark" data-theme-color="#ffdc74">
         <div className="legal-hero-inner">
           <h1>Termos de <em>uso.</em></h1>
           <p>Tudo explicado de forma direta sobre o funcionamento do cardápio, pedidos e atendimento na {brand.name}.</p>
@@ -65,7 +65,7 @@ export default function TermsPage() {
         <OrganicDivider />
       </section>
 
-      <section className="legal-body section-padding" data-nav-tone="dark">
+      <section className="legal-body section-padding" data-nav-tone="dark" data-theme-color="#fff3db">
         <div className="legal-grid">
           {sections.map((section) => (
             <article key={section.title} className="legal-card" data-reveal>

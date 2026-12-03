@@ -41,7 +41,7 @@ const sections = [
 export default function CookiesPage() {
   return (
     <>
-      <section className="legal-hero tone-red" data-nav-tone="light">
+      <section className="legal-hero tone-red" data-nav-tone="light" data-theme-color="#e73525">
         <div className="legal-hero-inner">
           <h1>Política de <em>cookies.</em></h1>
           <p>Transparência total sobre o que fica salvo no seu navegador enquanto você monta seu pedido na {brand.name}.</p>
@@ -54,7 +54,7 @@ export default function CookiesPage() {
         <OrganicDivider />
       </section>
 
-      <section className="legal-body section-padding" data-nav-tone="dark">
+      <section className="legal-body section-padding" data-nav-tone="dark" data-theme-color="#fff3db">
         <div className="legal-grid">
           {sections.map((section) => (
             <article key={section.title} className="legal-card" data-reveal>

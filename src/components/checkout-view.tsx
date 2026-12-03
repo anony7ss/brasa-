@@ -67,7 +67,7 @@ export function CheckoutView() {
 
   if (confirmed) {
     return (
-      <section className="checkout-page section-padding" data-nav-tone="dark">
+      <section className="checkout-page section-padding" data-nav-tone="dark" data-theme-color="#fff3db">
         <div className="checkout-confirmed">
           <div className="confirmed-badge"><FlameIcon /><span>PEDIDO #{confirmed.code}</span></div>
           <h2>Tudo certo, <em>{confirmed.details.name}.</em></h2>
@@ -111,7 +111,7 @@ export function CheckoutView() {
 
   if (!cart.items.length) {
     return (
-      <section className="checkout-page section-padding" data-nav-tone="dark">
+      <section className="checkout-page section-padding" data-nav-tone="dark" data-theme-color="#fff3db">
         <div className="checkout-empty">
           <h2>Seu carrinho ainda está <em>vazio.</em></h2>
           <p>Escolha seu burger no cardápio para montar e confirmar seu pedido aqui.</p>

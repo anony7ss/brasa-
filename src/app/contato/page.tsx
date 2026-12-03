@@ -33,7 +33,7 @@ const faqs = [
 export default function ContactPage() {
   return (
     <>
-      <section className="contact-hero" data-nav-tone="dark">
+      <section className="contact-hero" data-nav-tone="dark" data-theme-color="#ffdc74">
         <div className="contact-hero-copy">
           <h1 data-split>Chega <em>mais.</em></h1>
           <p>Dúvidas sobre pedidos, entrega, retirada ou ingredientes? A conversa é direta por aqui.</p>
@@ -42,7 +42,7 @@ export default function ContactPage() {
         <OrganicDivider />
       </section>
 
-      <section className="contact-content section-padding" data-nav-tone="dark">
+      <section className="contact-content section-padding" data-nav-tone="dark" data-theme-color="#fff3db">
         <div className="contact-info">
           <h2>Seu pedido.<br />Seu <em>momento.</em></h2>
           <div className="contact-cards">
@@ -77,7 +77,7 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section className="faq-section section-padding" data-nav-tone="light">
+      <section className="faq-section section-padding" data-nav-tone="light" data-theme-color="#471c24">
         <div className="faq-intro">
           <h2 data-split>Antes da<br /><em>primeira mordida.</em></h2>
           <p>As dúvidas mais comuns sobre pedidos, preparo e atendimento na {brand.name}.</p>
