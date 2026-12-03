@@ -1,0 +1,2 @@
+import { TransitionLink } from "@/providers/transition-provider";
+export default function NotFound() { return <section className="not-found" data-nav-tone="dark"><span className="eyebrow">404 · ESSA SAIU DO CARDÁPIO</span><h1>Por aqui,<br/>só ficou a <em>fome.</em></h1><p>A página que você procura não está aqui. Mas seu próximo burger está a um clique.</p><TransitionLink href="/cardapio" className="button button-dark">Ir para o cardápio</TransitionLink></section>; }

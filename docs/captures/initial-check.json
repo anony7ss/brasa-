@@ -1,0 +1,102 @@
+[
+  {
+    "name": "desktop",
+    "errors": [],
+    "fonts": [
+      {
+        "family": "display",
+        "status": "loaded"
+      },
+      {
+        "family": "display Fallback",
+        "status": "unloaded"
+      },
+      {
+        "family": "sans",
+        "status": "loaded"
+      },
+      {
+        "family": "sans",
+        "status": "loaded"
+      },
+      {
+        "family": "sans",
+        "status": "loaded"
+      },
+      {
+        "family": "sans Fallback",
+        "status": "unloaded"
+      },
+      {
+        "family": "__nextjs-Geist",
+        "status": "unloaded"
+      },
+      {
+        "family": "__nextjs-Geist Mono",
+        "status": "unloaded"
+      },
+      {
+        "family": "__nextjs-Geist",
+        "status": "loaded"
+      },
+      {
+        "family": "__nextjs-Geist Mono",
+        "status": "unloaded"
+      }
+    ],
+    "overflow": {
+      "width": 1440,
+      "content": 1440
+    }
+  },
+  {
+    "name": "mobile",
+    "errors": [],
+    "fonts": [
+      {
+        "family": "display",
+        "status": "loaded"
+      },
+      {
+        "family": "display Fallback",
+        "status": "unloaded"
+      },
+      {
+        "family": "sans",
+        "status": "loaded"
+      },
+      {
+        "family": "sans",
+        "status": "loaded"
+      },
+      {
+        "family": "sans",
+        "status": "loaded"
+      },
+      {
+        "family": "sans Fallback",
+        "status": "unloaded"
+      },
+      {
+        "family": "__nextjs-Geist",
+        "status": "unloaded"
+      },
+      {
+        "family": "__nextjs-Geist Mono",
+        "status": "unloaded"
+      },
+      {
+        "family": "__nextjs-Geist",
+        "status": "loaded"
+      },
+      {
+        "family": "__nextjs-Geist Mono",
+        "status": "unloaded"
+      }
+    ],
+    "overflow": {
+      "width": 390,
+      "content": 390
+    }
+  }
+]
