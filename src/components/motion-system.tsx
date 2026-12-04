@@ -15,6 +15,8 @@ import { ArrowIcon, IngredientDrawing, StarIcon } from "./icons";
 import { useMotionEnabled } from "./motion-preference";
 gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText, MotionPathPlugin, InertiaPlugin, ScrollToPlugin, CustomEase);
 CustomEase.create("brasa", "0.22,1,0.36,1");
+ScrollTrigger.config({ ignoreMobileResize: true });
+gsap.ticker.lagSmoothing(500, 33);
 
 export function SmoothScrollProvider({ children }: { children: ReactNode }) {
   const pathname = usePathname();
@@ -51,23 +53,26 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
         const mm = gsap.matchMedia();
         mm.add("all", () => {
           document.querySelectorAll<HTMLElement>("[data-reveal]").forEach((el) => {
-            gsap.from(el, { y: 45, opacity: 0, duration: motionTokens.reveal, ease: "brasa", scrollTrigger: { trigger: el, start: "top 94%", once: true } });
+            gsap.from(el, { y: 45, opacity: 0, force3D: true, duration: motionTokens.reveal, ease: "brasa", scrollTrigger: { trigger: el, start: "top 94%", once: true } });
           });
           document.querySelectorAll<HTMLElement>("[data-split]").forEach((el) => {
-            SplitText.create(el, { type: "words,chars", onSplit: (self) => gsap.from(self.chars, { yPercent: 75, rotation: 4, opacity: 0, stagger: motionTokens.stagger, duration: 0.65, ease: "brasa", scrollTrigger: { trigger: el, start: "top 93%", once: true } }) });
+            SplitText.create(el, { type: "words,chars", onSplit: (self) => gsap.from(self.chars, { yPercent: 75, rotation: 4, opacity: 0, force3D: true, stagger: motionTokens.stagger, duration: 0.65, ease: "brasa", scrollTrigger: { trigger: el, start: "top 93%", once: true } }) });
           });
           document.querySelectorAll<HTMLElement>("[data-parallax]").forEach((el) => {
-            gsap.fromTo(el, { y: 22, rotation: -3 }, { y: -25, rotation: 3, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: 1 } });
+            gsap.fromTo(el, { y: 22, rotation: -3, force3D: true }, { y: -25, rotation: 3, force3D: true, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: 0.5 } });
           });
         });
       });
       ScrollTrigger.refresh();
     };
     document.fonts.ready.then(setup);
-    const refresh = () => ScrollTrigger.refresh();
-    window.addEventListener("load", refresh);
-    const timer = setTimeout(refresh, 700);
-    return () => { disposed = true; clearTimeout(timer); window.removeEventListener("load", refresh); ctx?.revert(); };
+    let refreshRaf = 0;
+    const refresh = () => {
+      cancelAnimationFrame(refreshRaf);
+      refreshRaf = requestAnimationFrame(() => ScrollTrigger.refresh());
+    };
+    window.addEventListener("load", refresh, { passive: true });
+    return () => { disposed = true; cancelAnimationFrame(refreshRaf); window.removeEventListener("load", refresh); ctx?.revert(); };
   }, [pathname, enabled]);
   return children;
 }

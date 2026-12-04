@@ -25,10 +25,13 @@ export default function ThemeColor() {
     let lastTop = "";
     let lastBottom = "";
     let lastBg = "";
+    let sections = Array.from(document.querySelectorAll<HTMLElement>("[data-theme-color]"));
 
     const update = () => {
       rafId = 0;
-      const sections = Array.from(document.querySelectorAll<HTMLElement>("[data-theme-color]"));
+      if (sections.length === 0) {
+        sections = Array.from(document.querySelectorAll<HTMLElement>("[data-theme-color]"));
+      }
       if (sections.length === 0) return;
 
       const firstColor = sections[0].getAttribute("data-theme-color") || DEFAULT_COLOR;

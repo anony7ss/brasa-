@@ -74,6 +74,8 @@ export function AdaptiveNavbar() {
       }
     };
 
+    let regions = Array.from(document.querySelectorAll<HTMLElement>("[data-nav-tone]"));
+
     const update = () => {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
@@ -86,7 +88,9 @@ export function AdaptiveNavbar() {
           setHidden(true);
         }
         lastY = y;
-        const regions = Array.from(document.querySelectorAll<HTMLElement>("[data-nav-tone]"));
+        if (regions.length === 0) {
+          regions = Array.from(document.querySelectorAll<HTMLElement>("[data-nav-tone]"));
+        }
         const current = regions.find((section) => { const box = section.getBoundingClientRect(); return box.top <= 60 && box.bottom > 60; });
         setTone(current?.dataset.navTone || "dark");
       });
