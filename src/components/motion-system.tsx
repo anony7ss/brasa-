@@ -231,19 +231,19 @@ export function IngredientStory({ full = false }: { full?: boolean }) {
     mm.add("(max-width: 1023px)", () => {
       const elements = gsap.utils.toArray<HTMLElement>(".ingredient-piece", root.current);
       const captions = gsap.utils.toArray<HTMLElement>(".ingredient-caption", root.current);
-      const closedOffsets = [196, 124, 48, -26, -104, -184];
+      const closedOffsets = [210, 126, 42, -42, -126, -210];
 
       elements.forEach((el, i) => {
-        gsap.set(el, { y: closedOffsets[i] ?? (2.5 - i) * 78, scale: 0.98 });
+        gsap.set(el, { y: closedOffsets[i] ?? (2.5 - i) * 84, scale: 0.98 });
       });
       gsap.set(captions, { opacity: 0, x: -16, scale: 0.95 });
 
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: ".ingredient-stack",
-          start: "top 68%",
-          end: "bottom 75%",
-          scrub: 0.45,
+          start: "top 40%",
+          end: "+=340",
+          scrub: 0.4,
           invalidateOnRefresh: true,
         },
       });
