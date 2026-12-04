@@ -74,6 +74,7 @@ export function CheckoutView() {
   const [couponFeedback, setCouponFeedback] = useState<{ type: "ok" | "err"; text: string } | null>(null);
   const [cashbackBalance, setCashbackBalance] = useState<number>(500);
   const [useCashback, setUseCashback] = useState(false);
+  const [sending, setSending] = useState(false);
   const [confirmed, setConfirmed] = useState<{
     code: string;
     message: string;
@@ -187,6 +188,7 @@ export function CheckoutView() {
 
   const handleConfirm = (event: React.FormEvent) => {
     event.preventDefault();
+    if (sending) return;
     const result = checkoutSchema.safeParse(details);
     if (!result.success) {
       setErrors(Object.fromEntries(result.error.issues.map((issue) => [String(issue.path[0]), issue.message])));
@@ -194,20 +196,20 @@ export function CheckoutView() {
       return;
     }
     if (!cart.items.length) return;
+    setSending(true);
     const message = orderMessage(brand.name, cart.items, result.data, pricing);
     const code = generateOrderCode();
     const nextBalance = Math.max(0, cashbackBalance - cashbackUsed + cashbackEarned);
-    setCashbackBalance(nextBalance);
-    try {
-      localStorage.setItem(CASHBACK_STORAGE_KEY, String(nextBalance));
-    } catch {
-      /* Ignore storage restrictions */
-    }
-    setConfirmed({ code, message, details: result.data, pricing });
-    if (brand.ordersEnabled && brand.whatsapp) {
-      const url = `https://wa.me/${brand.whatsapp}?text=${encodeURIComponent(message)}`;
-      window.open(url, "_blank", "noopener,noreferrer");
-    }
+    setTimeout(() => {
+      setCashbackBalance(nextBalance);
+      try {
+        localStorage.setItem(CASHBACK_STORAGE_KEY, String(nextBalance));
+      } catch {
+        /* Ignore storage restrictions */
+      }
+      setSending(false);
+      setConfirmed({ code, message, details: result.data, pricing });
+    }, 1350);
   };
 
   const copySummary = async () => {
@@ -221,6 +223,19 @@ export function CheckoutView() {
     }
   };
 
+  if (sending) {
+    return (
+      <section className="checkout-page section-padding" data-nav-tone="dark" data-theme-color="#fff3db">
+        <div className="checkout-sending" role="status" aria-live="polite">
+          <div className="sending-flame"><FlameIcon /></div>
+          <h2>Enviando seu <em>pedido...</em></h2>
+          <p>Confirmando os itens na chapa e registrando seu cashback.</p>
+          <div className="sending-bar" aria-hidden="true"><span /></div>
+        </div>
+      </section>
+    );
+  }
+
   if (confirmed) {
     return (
       <section className="checkout-page section-padding" data-nav-tone="dark" data-theme-color="#fff3db">
@@ -228,9 +243,7 @@ export function CheckoutView() {
           <div className="confirmed-badge"><FlameIcon /><span>PEDIDO #{confirmed.code}</span></div>
           <h2>Tudo certo, <em>{confirmed.details.name}.</em></h2>
           <p className="confirmed-lead">
-            {brand.ordersEnabled
-              ? "Abrimos seu pedido no WhatsApp para confirmação direta com a equipe."
-              : "Seu pedido foi montado com sucesso! Você ganhou cashback para a próxima mordida."}
+            Pedido confirmado! Acompanhe as etapas abaixo enquanto preparamos tudo na brasa.
           </p>
 
           <div className="confirmed-tracker" aria-label="Status do pedido">
@@ -258,22 +271,12 @@ export function CheckoutView() {
             <pre>{confirmed.message}</pre>
           </div>
           <div className="confirmed-actions">
-            {brand.ordersEnabled && brand.whatsapp && (
-              <a
-                className="button button-red"
-                href={`https://wa.me/${brand.whatsapp}?text=${encodeURIComponent(confirmed.message)}`}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Abrir no WhatsApp <ArrowIcon />
-              </a>
-            )}
             <button type="button" className="button button-yellow" onClick={copySummary}>
               {copied ? "Resumo copiado!" : "Copiar resumo do pedido"}
             </button>
             <TransitionLink
               href="/cardapio"
-              className="text-link"
+              className="button button-red"
               onClick={() => {
                 cart.clear();
                 setConfirmed(null);
@@ -546,7 +549,7 @@ export function CheckoutView() {
               <div className="checkout-step-actions is-split">
                 <button type="button" className="button button-yellow" onClick={() => setStep(2)}>Voltar</button>
                 <button type="submit" className="button button-red">
-                  {brand.ordersEnabled ? "Confirmar e enviar no WhatsApp" : "Finalizar pedido"} <ArrowIcon />
+                  Finalizar pedido <ArrowIcon />
                 </button>
               </div>
             </div>

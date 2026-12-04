@@ -547,7 +547,15 @@ input[type="radio"], input[type="checkbox"] { accent-color: var(--color-wine); w
 .payment-grid b { display: block; font-size: 13px; }
 .payment-grid small { display: block; font-size: 11px; opacity: .75; line-height: 1.3; margin-top: 2px; }
 .checkout-submit { width: 100%; margin-top: 6px; }
-.checkout-empty, .checkout-confirmed { max-width: 680px; margin: 0 auto; text-align: center; background: #fffaf0; border: 1.5px solid #471c2418; border-radius: 28px; padding: clamp(32px, 5vw, 54px); box-shadow: 0 14px 36px #471c2410; }
+.checkout-empty, .checkout-confirmed, .checkout-sending { max-width: 680px; margin: 0 auto; text-align: center; background: #fffaf0; border: 1.5px solid #471c2418; border-radius: 28px; padding: clamp(32px, 5vw, 54px); box-shadow: 0 14px 36px #471c2410; }
+.checkout-sending h2 { font-size: clamp(28px, 3vw, 42px); }
+.checkout-sending p { margin: 12px auto 24px; font-size: 14.5px; opacity: .85; }
+.sending-flame { width: 58px; height: 58px; margin: 0 auto 18px; border-radius: 50%; background: var(--color-red); color: var(--color-cream); display: grid; place-items: center; animation: sending-pulse 1s ease-in-out infinite; }
+.sending-flame svg { width: 26px; }
+.sending-bar { width: min(300px, 100%); height: 8px; margin: 0 auto; border-radius: 999px; background: var(--color-cream); border: 1px solid #471c2420; overflow: hidden; }
+.sending-bar span { display: block; height: 100%; width: 100%; background: var(--color-red); transform-origin: left center; animation: sending-fill 1.3s var(--ease-out) forwards; }
+@keyframes sending-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+@keyframes sending-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 .checkout-empty h2 { margin-bottom: 24px; }
 .checkout-empty p, .confirmed-lead { margin: 16px auto 28px; max-width: 460px; font-size: 15px; opacity: .88; }
 .confirmed-badge { display: inline-flex; align-items: center; gap: 8px; background: var(--color-yellow); color: var(--color-wine); padding: 8px 16px; border-radius: 999px; font-family: var(--font-display); font-size: 12px; margin-bottom: 18px; }
