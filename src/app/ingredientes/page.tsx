@@ -59,9 +59,6 @@ export default function IngredientsPage() {
             </article>
           ))}
         </div>
-        <p className="pillars-footnote">
-          Consulte os ingredientes completos de cada receita nos detalhes do cardápio. Tem alguma restrição alimentar? Converse com a equipe antes de finalizar seu pedido.
-        </p>
       </section>
 
       <FinalCTA />
