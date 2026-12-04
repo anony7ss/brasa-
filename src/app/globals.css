@@ -18,16 +18,14 @@ html { scroll-padding-top: 110px; background: var(--color-red); }
 @supports not selector(::-webkit-scrollbar) {
   html { scrollbar-width: thin; scrollbar-color: var(--color-yellow) var(--color-wine); }
 }
-.cursor-ring, .cursor-dot { display: none; }
+.brasa-cursor { display: none; }
 @media (pointer: fine) and (hover: hover) {
   html.has-custom-cursor, html.has-custom-cursor * { cursor: none !important; }
-  .cursor-ring, .cursor-dot { display: block; position: fixed; top: 0; left: 0; pointer-events: none; z-index: 9999; opacity: 0; will-change: transform, opacity; transition: opacity .18s ease-out; }
-  .cursor-ring { width: 32px; height: 32px; margin: -16px 0 0 -16px; border-radius: 50%; border: 2px solid var(--color-yellow); box-shadow: 0 0 0 1px #471c2440; transition: width .22s var(--ease-out), height .22s var(--ease-out), margin .22s var(--ease-out), border-color .2s, background-color .2s, opacity .18s; }
-  .cursor-dot { width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: var(--color-red); box-shadow: 0 0 0 1.5px var(--color-cream); transition: transform-origin .15s, background-color .2s, opacity .18s; }
-  .cursor-ring.is-visible, .cursor-dot.is-visible { opacity: 1; }
-  .cursor-ring.is-hover { width: 46px; height: 46px; margin: -23px 0 0 -23px; background: #ffdc7428; border-color: var(--color-yellow); }
-  .cursor-dot.is-hover { background: var(--color-yellow); box-shadow: 0 0 0 1.5px var(--color-wine); }
-  .cursor-ring.is-down { width: 26px; height: 26px; margin: -13px 0 0 -13px; background: #e7352538; border-color: var(--color-red); }
+  .brasa-cursor { display: block; position: fixed; top: 0; left: 0; pointer-events: none; z-index: 9999; opacity: 0; will-change: transform, opacity; transition: opacity .15s ease-out; }
+  .brasa-cursor.is-visible { opacity: 1; }
+  .brasa-cursor-shape { display: block; width: 16px; height: 16px; margin: -3px 0 0 -3px; background: var(--color-yellow); border: 2px solid var(--color-wine); border-radius: 0 56% 52% 56% / 0 52% 56% 52%; box-shadow: 0 3px 10px #2a101538; transform: rotate(8deg); transition: width .22s var(--ease-out), height .22s var(--ease-out), margin .22s var(--ease-out), border-radius .28s var(--ease-out), background-color .2s, border-color .2s, transform .22s var(--ease-out); }
+  .brasa-cursor.is-hover .brasa-cursor-shape { width: 34px; height: 34px; margin: -17px 0 0 -17px; background: #e73525d9; border-color: var(--color-cream); border-radius: 56% 44% 62% 38% / 48% 58% 42% 52%; transform: rotate(-8deg); }
+  .brasa-cursor.is-down .brasa-cursor-shape { transform: scale(.76) rotate(12deg); background: var(--color-red); border-color: var(--color-yellow); }
 }
 body { margin: 0; min-height: 100dvh; background: var(--color-red); color: var(--color-wine); font-family: var(--font-body), sans-serif; font-size: 16px; font-weight: 500; letter-spacing: -.01em; line-height: 1.5; -webkit-font-smoothing: antialiased; }
 .safe-area-edge { display: none; }

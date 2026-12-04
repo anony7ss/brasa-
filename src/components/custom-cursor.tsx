@@ -5,39 +5,33 @@ import { useEffect, useRef } from "react";
 const INTERACTIVE_SELECTOR = 'a, button, summary, input, textarea, select, [role="button"], .product-card';
 
 export function CustomCursor() {
-  const dotRef = useRef<HTMLDivElement>(null);
-  const ringRef = useRef<HTMLDivElement>(null);
+  const cursorRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const media = window.matchMedia("(pointer: fine) and (hover: hover)");
     if (!media.matches) return;
 
-    const dot = dotRef.current;
-    const ring = ringRef.current;
-    if (!dot || !ring) return;
+    const el = cursorRef.current;
+    if (!el) return;
 
     let mouseX = -100;
     let mouseY = -100;
-    let ringX = -100;
-    let ringY = -100;
+    let curX = -100;
+    let curY = -100;
     let visible = false;
     let rafId = 0;
 
     const tick = () => {
-      ringX += (mouseX - ringX) * 0.22;
-      ringY += (mouseY - ringY) * 0.22;
-      dot.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0)`;
-      ring.style.transform = `translate3d(${ringX}px, ${ringY}px, 0)`;
+      curX += (mouseX - curX) * 0.42;
+      curY += (mouseY - curY) * 0.42;
+      el.style.transform = `translate3d(${curX}px, ${curY}px, 0)`;
 
-      if (Math.abs(mouseX - ringX) > 0.2 || Math.abs(mouseY - ringY) > 0.2) {
+      if (Math.abs(mouseX - curX) > 0.15 || Math.abs(mouseY - curY) > 0.15) {
         rafId = requestAnimationFrame(tick);
       } else {
+        el.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0)`;
         rafId = 0;
       }
-    };
-
-    const startLoop = () => {
-      if (!rafId) rafId = requestAnimationFrame(tick);
     };
 
     const onMove = (e: PointerEvent) => {
@@ -46,24 +40,21 @@ export function CustomCursor() {
       mouseY = e.clientY;
       if (!visible) {
         visible = true;
-        ringX = mouseX;
-        ringY = mouseY;
+        curX = mouseX;
+        curY = mouseY;
         document.documentElement.classList.add("has-custom-cursor");
-        dot.classList.add("is-visible");
-        ring.classList.add("is-visible");
+        el.classList.add("is-visible");
       }
       const target = e.target instanceof Element ? e.target.closest(INTERACTIVE_SELECTOR) : null;
-      ring.classList.toggle("is-hover", Boolean(target));
-      dot.classList.toggle("is-hover", Boolean(target));
-      startLoop();
+      el.classList.toggle("is-hover", Boolean(target));
+      if (!rafId) rafId = requestAnimationFrame(tick);
     };
 
-    const onDown = () => ring.classList.add("is-down");
-    const onUp = () => ring.classList.remove("is-down");
+    const onDown = () => el.classList.add("is-down");
+    const onUp = () => el.classList.remove("is-down");
     const onLeave = () => {
       visible = false;
-      dot.classList.remove("is-visible");
-      ring.classList.remove("is-visible");
+      el.classList.remove("is-visible", "is-hover", "is-down");
       document.documentElement.classList.remove("has-custom-cursor");
     };
 
@@ -83,9 +74,8 @@ export function CustomCursor() {
   }, []);
 
   return (
-    <>
-      <div ref={ringRef} className="cursor-ring" aria-hidden="true" />
-      <div ref={dotRef} className="cursor-dot" aria-hidden="true" />
-    </>
+    <div ref={cursorRef} className="brasa-cursor" aria-hidden="true">
+      <span className="brasa-cursor-shape" />
+    </div>
   );
 }
