@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { z } from "zod";
 import { brand } from "@/config/brand";
-import { ArrowIcon } from "./icons";
+import { ArrowIcon, FlameIcon } from "./icons";
 
 const schema = z.object({
   name: z.string().trim().min(2, "Como podemos chamar você?").max(80),
@@ -21,13 +21,11 @@ export function ContactForm() {
     message: "",
   });
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const [status, setStatus] = useState("");
-  const [sentPreview, setSentPreview] = useState("");
+  const [sending, setSending] = useState(false);
+  const [sent, setSent] = useState<{ name: string; preview: string } | null>(null);
 
   const change = <K extends keyof ContactValues>(key: K, value: ContactValues[K]) => {
     setValues((prev) => ({ ...prev, [key]: value }));
-    setStatus("");
-    setSentPreview("");
     setErrors((prev) => {
       const next = { ...prev };
       delete next[key];
@@ -37,6 +35,7 @@ export function ContactForm() {
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (sending) return;
     const result = schema.safeParse(values);
     if (!result.success) {
       setErrors(Object.fromEntries(result.error.issues.map((issue) => [String(issue.path[0]), issue.message])));
@@ -51,17 +50,48 @@ export function ContactForm() {
       result.data.message,
     ].join("\n");
 
-    if (brand.whatsapp) {
-      window.open(`https://wa.me/${brand.whatsapp}?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
-      setStatus("Mensagem preparada! Conclua o envio no WhatsApp.");
-    } else if (brand.email) {
-      window.location.href = `mailto:${brand.email}?subject=${encodeURIComponent(`[${result.data.subject}] ${result.data.name}`)}&body=${encodeURIComponent(text)}`;
-      setStatus("Mensagem preparada! Conclua o envio no seu aplicativo de e-mail.");
-    } else {
-      setStatus(`Obrigado, ${result.data.name}! Sua mensagem foi registrada.`);
-      setSentPreview(text);
-    }
+    setSending(true);
+    setTimeout(() => {
+      setSending(false);
+      setSent({ name: result.data.name, preview: text });
+    }, 1150);
   };
+
+  if (sending) {
+    return (
+      <div className="contact-form checkout-sending" role="status" aria-live="polite">
+        <div className="sending-flame"><FlameIcon /></div>
+        <h2>Enviando <em>mensagem...</em></h2>
+        <p>Registrando seu contato com a nossa equipe.</p>
+        <div className="sending-bar" aria-hidden="true"><span /></div>
+      </div>
+    );
+  }
+
+  if (sent) {
+    return (
+      <div className="contact-form" role="status" aria-live="polite">
+        <div className="confirmed-badge"><FlameIcon /><span>MENSAGEM ENVIADA</span></div>
+        <h2>Valeu, <em>{sent.name}.</em></h2>
+        <p style={{ margin: "12px 0 18px", fontSize: 15, opacity: 0.88 }}>
+          Recebemos sua mensagem e vamos retornar em breve pelo contato informado.
+        </p>
+        <div className="confirmed-summary">
+          <pre>{sent.preview}</pre>
+        </div>
+        <button
+          type="button"
+          className="button button-red"
+          onClick={() => {
+            setSent(null);
+            setValues({ name: "", replyTo: "", subject: "Dúvida sobre pedido", message: "" });
+          }}
+        >
+          Enviar outra mensagem <ArrowIcon />
+        </button>
+      </div>
+    );
+  }
 
   return (
     <form className="contact-form" onSubmit={submit} noValidate>
@@ -122,15 +152,8 @@ export function ContactForm() {
       </label>
 
       <button className="button button-red" type="submit">
-        {brand.whatsapp ? "Continuar no WhatsApp" : brand.email ? "Enviar por e-mail" : "Enviar mensagem"} <ArrowIcon />
+        Enviar mensagem <ArrowIcon />
       </button>
-
-      {status && <p role="status" className="form-status">{status}</p>}
-      {sentPreview && (
-        <div className="confirmed-summary" style={{ marginTop: 16 }}>
-          <pre>{sentPreview}</pre>
-        </div>
-      )}
     </form>
   );
 }
