@@ -126,25 +126,16 @@ input:focus, input:focus-visible, textarea:focus, textarea:focus-visible, select
 .editorial-copy p { font-size: clamp(17px, 1.7vw, 23px); line-height: 1.5; margin-bottom: 24px; }
 .editorial-copy p + p { font-size: 16px; }
 .editorial-copy .text-link { margin-top: 15px; }
-.ingredient-story { position: relative; min-height: min(780px, 100svh); height: 100svh; display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.32fr); gap: clamp(28px, 4.5vw, 72px); align-items: center; background: radial-gradient(circle at 72% 48%, #63232f 0%, var(--color-wine) 62%); color: var(--color-cream); padding: clamp(72px, 8vh, 96px) var(--page-gutter); overflow: clip; }
-.ingredient-heading { position: relative; z-index: 2; max-width: 520px; }
+.ingredient-story { position: relative; min-height: min(760px, 100svh); height: 100svh; display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.32fr); gap: clamp(28px, 4.5vw, 72px); align-items: center; background: var(--color-wine); color: var(--color-cream); padding: clamp(72px, 8vh, 96px) var(--page-gutter); overflow: clip; }
+.ingredient-heading { position: relative; z-index: 2; max-width: 500px; }
 .ingredient-eyebrow { color: var(--color-yellow); margin-bottom: 18px; }
 .ingredient-heading h2 { font-size: clamp(46px, 5.8vw, 90px); }
 .ingredient-heading h2 em { color: var(--color-yellow); }
-.ingredient-heading > p { margin-top: 24px; font-size: clamp(15px, 1.25vw, 18px); line-height: 1.6; opacity: .92; max-width: 440px; }
-.ingredient-pills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
-.ingredient-pill { display: inline-flex; align-items: center; padding: 8px 14px; border-radius: 999px; background: #5a232d; border: 1.5px solid #ffdc7445; color: var(--color-yellow); font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
-.ingredient-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px; margin-top: 28px; }
-.ingredient-link { color: var(--color-cream); }
+.ingredient-heading p { margin-top: 26px; font-size: clamp(16px, 1.25vw, 18px); line-height: 1.6; opacity: .92; max-width: 430px; }
+.ingredient-link { margin-top: 28px; color: var(--color-cream); }
 .ingredient-link:hover { color: var(--color-yellow); border-color: var(--color-yellow); }
-.ingredient-cue { font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--color-yellow); opacity: .82; }
-.ingredient-stage { position: relative; z-index: 2; width: 100%; max-width: 760px; justify-self: center; }
-.ingredient-glow { position: absolute; inset: 4% 28% 4% -6%; border-radius: 50%; background: radial-gradient(circle, #e7352548 0%, #ffdc741f 42%, transparent 72%); filter: blur(18px); pointer-events: none; z-index: 0; }
-.ingredient-badge { position: absolute; left: -14px; top: 8%; z-index: 7; width: 92px; height: 92px; border-radius: 50%; background: var(--color-yellow); color: var(--color-wine); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-align: center; transform: rotate(-12deg); box-shadow: 0 12px 26px #1d090c4a; pointer-events: none; }
-.ingredient-badge svg { width: 18px; height: 22px; color: var(--color-red); }
-.ingredient-badge span { font-family: var(--font-display); font-size: 9px; line-height: 1.1; letter-spacing: -.02em; }
-.ingredient-stack { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 6px; }
-.ingredient-row { display: grid; grid-template-columns: 1.05fr 24px 1.15fr; gap: 0 10px; align-items: center; min-height: 86px; position: relative; }
+.ingredient-stack { position: relative; z-index: 2; width: 100%; max-width: 720px; justify-self: center; display: flex; flex-direction: column; gap: 6px; }
+.ingredient-row { display: grid; grid-template-columns: 1.15fr 1fr; gap: 24px; align-items: center; min-height: 88px; position: relative; }
 .ingredient-row:nth-child(1) .ingredient-piece { z-index: 6; }
 .ingredient-row:nth-child(2) .ingredient-piece { z-index: 5; }
 .ingredient-row:nth-child(3) .ingredient-piece { z-index: 4; }
@@ -152,13 +143,11 @@ input:focus, input:focus-visible, textarea:focus, textarea:focus-visible, select
 .ingredient-row:nth-child(5) .ingredient-piece { z-index: 2; }
 .ingredient-row:nth-child(6) .ingredient-piece { z-index: 1; }
 .ingredient-piece { position: relative; }
-.ingredient-piece svg { width: 100%; max-height: 106px; filter: drop-shadow(0 12px 16px #240a0e38); }
-.ingredient-connector { display: block; width: 100%; height: 2px; border-top: 2px dashed #ffdc7470; }
-.ingredient-caption { display: flex; align-items: flex-start; gap: 12px; background: #5a232d; border: 1.5px solid #ffdc7445; border-radius: 22px 14px 24px 12px / 16px 22px 14px 20px; padding: 12px 16px; box-shadow: 0 10px 24px #2a101538; }
-.ingredient-index { font-family: var(--font-display); font-size: 12px; color: var(--color-red); background: var(--color-yellow); border-radius: 999px; padding: 4px 8px; line-height: 1; flex-shrink: 0; margin-top: 2px; }
-.ingredient-caption h3 { font-family: var(--font-display); font-size: clamp(16px, 1.45vw, 21px); font-weight: 400; letter-spacing: -.03em; color: var(--color-yellow); margin-bottom: 3px; line-height: 1.1; }
-.ingredient-caption p { font-size: 12.5px; line-height: 1.42; max-width: none; opacity: .94; }
-.ingredient-star { position: absolute; left: 4%; bottom: 6%; color: var(--color-red); width: 46px; z-index: 1; }
+.ingredient-piece svg { width: 100%; max-height: 108px; }
+.ingredient-caption { display: block; background: #5a232d; border: 1.5px solid #ffdc7445; border-radius: 22px 14px 24px 12px / 16px 22px 14px 20px; padding: 13px 18px; box-shadow: 0 8px 20px #2a10152e; }
+.ingredient-caption h3 { font-family: var(--font-display); font-size: clamp(17px, 1.55vw, 22px); font-weight: 400; letter-spacing: -.03em; color: var(--color-yellow); margin-bottom: 4px; line-height: 1.1; }
+.ingredient-caption p { font-size: 13px; line-height: 1.45; max-width: none; opacity: .94; }
+.ingredient-star { position: absolute; left: 4%; bottom: 6%; color: var(--color-red); width: 46px; }
 .product-section { background: var(--color-cream); }
 .section-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 30px; margin-bottom: 58px; }
 .section-heading .text-link { flex-shrink: 0; margin-bottom: 10px; }
@@ -593,20 +582,12 @@ input[type="radio"], input[type="checkbox"] { accent-color: var(--color-wine); w
   .ingredient-story { display: block; height: auto; padding: 72px 24px; min-height: 0; }
   .ingredient-heading { max-width: 100%; }
   .ingredient-heading h2 { font-size: clamp(40px,10vw,64px); }
-  .ingredient-heading > p { font-size: 15px; margin-top: 20px; }
-  .ingredient-pills { margin-top: 18px; gap: 8px; }
-  .ingredient-pill { font-size: 10px; padding: 6px 12px; }
-  .ingredient-actions { margin-top: 22px; }
-  .ingredient-cue { display: none; }
-  .ingredient-stage { margin-top: 40px; }
-  .ingredient-badge { width: 74px; height: 74px; left: -6px; top: -18px; }
-  .ingredient-badge span { font-size: 7.5px; }
-  .ingredient-stack { margin-top: 0; gap: 10px; }
-  .ingredient-row { grid-template-columns: 1.05fr 1fr; min-height: 96px; gap: 14px; }
-  .ingredient-connector { display: none; }
-  .ingredient-caption { gap: 8px; padding: 10px 12px; }
-  .ingredient-index { font-size: 10px; padding: 3px 6px; }
-  .ingredient-caption h3 { font-size: 14px; }
+  .ingredient-heading p { font-size: 15px; margin-top: 20px; }
+  .ingredient-link { margin-top: 20px; }
+  .ingredient-stack { margin-top: 42px; gap: 8px; }
+  .ingredient-row { grid-template-columns: 1.15fr 1fr; min-height: 98px; gap: 16px; }
+  .ingredient-caption { gap: 8px; padding: 11px 14px; }
+  .ingredient-caption h3 { font-size: 15px; }
   .ingredient-caption p { font-size: 11px; }
   .ingredient-star { width: 38px; left: auto; right: 6%; top: 155px; bottom: auto; }
   .section-heading { display: block; margin-bottom: 35px; }
