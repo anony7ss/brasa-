@@ -10,7 +10,8 @@ import { InertiaPlugin } from "gsap/InertiaPlugin";
 import { ScrollToPlugin } from "gsap/ScrollToPlugin";
 import { CustomEase } from "gsap/CustomEase";
 import { motionTokens } from "@/config/brand";
-import { IngredientDrawing, StarIcon } from "./icons";
+import { TransitionLink } from "@/providers/transition-provider";
+import { ArrowIcon, FlameIcon, IngredientDrawing, StarIcon } from "./icons";
 import { useMotionEnabled } from "./motion-preference";
 gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText, MotionPathPlugin, InertiaPlugin, ScrollToPlugin, CustomEase);
 CustomEase.create("brasa", "0.22,1,0.36,1");
@@ -160,13 +161,15 @@ export function AnimatedPreloader() {
 }
 
 const layers = [
-  { kind: "bun", name: "O abraço", text: "Pão macio, borda tostada. É onde tudo começa." },
-  { kind: "lettuce", name: "O frescor", text: "Folhas que trazem leveza e aquela crocância." },
-  { kind: "tomato", name: "O equilíbrio", text: "Uma fatia de acidez para acender o sabor." },
-  { kind: "cheese", name: "O derretido", text: "Queijo que encontra a carne e vira abraço." },
-  { kind: "meat", name: "O protagonista", text: "A crosta da carne dá o tom da mordida." },
-  { kind: "sauce", name: "O toque final", text: "Molho para ligar tudo. Até a última mordida." },
+  { kind: "bun", name: "O abraço", text: "Pão brioche macio, borda tostada na chapa. É onde tudo começa." },
+  { kind: "lettuce", name: "O frescor", text: "Folhas verdes selecionadas que trazem leveza e crocância." },
+  { kind: "tomato", name: "O equilíbrio", text: "Fatia firme de tomate para acender o contraste do sabor." },
+  { kind: "cheese", name: "O derretido", text: "Cheddar real derretido na brasa até abraçar a carne." },
+  { kind: "meat", name: "O protagonista", text: "Blend angus 160g com crosta caramelizada na brasa viva." },
+  { kind: "sauce", name: "O toque final", text: "Molho da casa defumado para ligar tudo até a última mordida." },
 ];
+const storyHighlights = ["160g blend angus", "Brioche tostado na hora", "Molho defumado da casa"];
+
 export function IngredientStory({ full = false }: { full?: boolean }) {
   const enabled = useMotionEnabled();
   const root = useRef<HTMLElement>(null);
@@ -176,26 +179,49 @@ export function IngredientStory({ full = false }: { full?: boolean }) {
     mm.add("(min-width: 1024px)", () => {
       const elements = gsap.utils.toArray<HTMLElement>(".ingredient-piece", root.current);
       const captions = gsap.utils.toArray<HTMLElement>(".ingredient-caption", root.current);
-      const closedOffsets = [196, 128, 52, -24, -104, -184];
+      const connectors = gsap.utils.toArray<HTMLElement>(".ingredient-connector", root.current);
+      const glow = root.current?.querySelector<HTMLElement>(".ingredient-glow");
+      const star = root.current?.querySelector<HTMLElement>(".ingredient-star");
+      const badge = root.current?.querySelector<HTMLElement>(".ingredient-badge");
+      const cue = root.current?.querySelector<HTMLElement>(".ingredient-cue");
+      const closedOffsets = [190, 122, 48, -26, -104, -182];
+      const closedTilts = [-3, 2, -2, 3, -2, 2];
+
+      gsap.from(".ingredient-pill, .ingredient-link", {
+        y: 18,
+        opacity: 0,
+        stagger: 0.08,
+        duration: 0.55,
+        ease: "power3.out",
+        scrollTrigger: { trigger: root.current, start: "top 75%", once: true },
+      });
 
       elements.forEach((el, i) => {
-        gsap.set(el, { y: closedOffsets[i] ?? (2.5 - i) * 76, scale: 0.96, rotation: 0 });
+        gsap.set(el, {
+          y: closedOffsets[i] ?? (2.5 - i) * 76,
+          scale: 1.06,
+          rotation: closedTilts[i] ?? 0,
+        });
       });
-      gsap.set(captions, { opacity: 0, x: -24, scale: 0.94 });
+      gsap.set(captions, { opacity: 0, x: -20, scale: 0.92 });
+      gsap.set(connectors, { scaleX: 0, transformOrigin: "left center" });
+      if (glow) gsap.set(glow, { scale: 0.72, opacity: 0.45 });
 
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: root.current,
           start: "top top",
-          end: "+=1300",
+          end: "+=1050",
           pin: true,
-          scrub: 0.9,
+          scrub: 0.7,
           invalidateOnRefresh: true,
         },
       });
 
-      // Hold the burger closed briefly at the top of the pin before opening on scroll
-      tl.to({}, { duration: 0.16 });
+      if (cue) tl.to(cue, { opacity: 0, y: -8, duration: 0.2 }, 0);
+      if (glow) tl.to(glow, { scale: 1.15, opacity: 0.95, duration: 0.9, ease: "power1.out" }, 0.04);
+      if (star) tl.to(star, { rotation: 160, scale: 1.15, duration: 1, ease: "none" }, 0);
+      if (badge) tl.to(badge, { rotation: -6, y: -14, duration: 0.85, ease: "power2.out" }, 0.08);
 
       elements.forEach((el, i) => {
         const closedY = closedOffsets[i] ?? (2.5 - i) * 76;
@@ -205,56 +231,97 @@ export function IngredientStory({ full = false }: { full?: boolean }) {
             motionPath: {
               path: [
                 { x: 0, y: closedY },
-                { x: (i % 2 ? 1 : -1) * 26, y: closedY * 0.45 },
+                { x: (i % 2 ? 1 : -1) * 24, y: closedY * 0.42 },
                 { x: 0, y: 0 },
               ],
-              curviness: 1.35,
+              curviness: 1.3,
             },
             scale: 1,
             rotation: 0,
-            duration: 0.85,
+            duration: 0.78,
             ease: "power2.out",
           },
-          0.16 + i * 0.045,
+          0.04 + i * 0.05,
         );
       });
 
-      tl.to(
-        captions,
-        { opacity: 1, x: 0, scale: 1, stagger: 0.09, duration: 0.45, ease: "back.out(1.4)" },
-        0.32,
-      );
-      tl.to({}, { duration: 0.18 });
+      connectors.forEach((line, i) => {
+        tl.to(line, { scaleX: 1, duration: 0.28, ease: "power2.out" }, 0.2 + i * 0.07);
+      });
+
+      captions.forEach((card, i) => {
+        tl.to(
+          card,
+          { opacity: 1, x: 0, scale: 1, duration: 0.36, ease: "back.out(1.5)" },
+          0.24 + i * 0.07,
+        );
+      });
+
+      tl.to({}, { duration: 0.14 });
     });
     mm.add("(max-width: 1023px)", () => {
       const elements = gsap.utils.toArray<HTMLElement>(".ingredient-piece", root.current);
       const captions = gsap.utils.toArray<HTMLElement>(".ingredient-caption", root.current);
-      const closedOffsets = [230, 146, 58, -28, -118, -210];
+      const closedOffsets = [196, 124, 48, -26, -104, -184];
 
       elements.forEach((el, i) => {
-        gsap.set(el, { y: closedOffsets[i] ?? (2.5 - i) * 90, scale: 0.96 });
+        gsap.set(el, { y: closedOffsets[i] ?? (2.5 - i) * 78, scale: 0.98 });
       });
-      gsap.set(captions, { opacity: 0, x: -16, scale: 0.95 });
+      gsap.set(captions, { opacity: 0, x: -16, scale: 0.94 });
 
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: ".ingredient-stack",
-          start: "top 34%",
-          end: "+=250",
-          scrub: 0.4,
+          start: "top 68%",
+          end: "bottom 75%",
+          scrub: 0.45,
           invalidateOnRefresh: true,
         },
       });
       elements.forEach((el, i) => {
-        tl.to(el, { y: 0, scale: 1, duration: 0.75, ease: "power2.out" }, i * 0.035);
+        tl.to(el, { y: 0, scale: 1, duration: 0.65, ease: "power2.out" }, i * 0.04);
       });
-      tl.to(captions, { opacity: 1, x: 0, scale: 1, stagger: 0.06, duration: 0.35 }, 0.18);
+      tl.to(captions, { opacity: 1, x: 0, scale: 1, stagger: 0.06, duration: 0.35, ease: "back.out(1.3)" }, 0.16);
     });
     return () => mm.revert();
   }, { scope: root, dependencies: [enabled], revertOnUpdate: true });
   return <section className={`ingredient-story ${full ? "full-story" : ""}`} ref={root} data-nav-tone="light" data-theme-color="#471c24">
-    <div className="ingredient-heading"><h2 data-split>O sabor tem<br /><em>camadas.</em></h2><p>Cada uma faz a sua parte.<br />Juntas, fazem você voltar.</p></div>
-    <div className="ingredient-stack">{layers.map((layer) => <div className="ingredient-row" key={layer.kind}><div className="ingredient-piece"><IngredientDrawing kind={layer.kind} /></div><div className="ingredient-caption"><h3>{layer.name}</h3><p>{layer.text}</p></div></div>)}</div>
+    <div className="ingredient-heading">
+      <span className="eyebrow ingredient-eyebrow">ARQUITETURA DA BRASA · 06 CAMADAS</span>
+      <h2 data-split>O sabor tem<br /><em>camadas.</em></h2>
+      <p>Cada camada entra na temperatura certa para equilibrar crocância, acidez e suculência — do primeiro contato ao último molho.</p>
+      <div className="ingredient-pills">
+        {storyHighlights.map((item) => <span key={item} className="ingredient-pill">{item}</span>)}
+      </div>
+      <div className="ingredient-actions">
+        <TransitionLink href={full ? "/cardapio" : "/ingredientes"} className="text-link ingredient-link">
+          {full ? "Montar meu pedido" : "Conhecer os ingredientes"} <ArrowIcon />
+        </TransitionLink>
+        <span className="ingredient-cue">Role para abrir o burger ↓</span>
+      </div>
+    </div>
+    <div className="ingredient-stage">
+      <div className="ingredient-glow" aria-hidden="true" />
+      <div className="ingredient-badge" aria-hidden="true">
+        <FlameIcon />
+        <span>06 CAMADAS<br />NA BRASA</span>
+      </div>
+      <div className="ingredient-stack">
+        {layers.map((layer, index) => (
+          <div className="ingredient-row" key={layer.kind}>
+            <div className="ingredient-piece"><IngredientDrawing kind={layer.kind} /></div>
+            <span className="ingredient-connector" aria-hidden="true" />
+            <div className="ingredient-caption">
+              <span className="ingredient-index">0{index + 1}</span>
+              <div>
+                <h3>{layer.name}</h3>
+                <p>{layer.text}</p>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
     <StarIcon className="ingredient-star" />
   </section>;
 }
