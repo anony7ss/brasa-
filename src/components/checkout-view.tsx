@@ -39,10 +39,10 @@ const COUPONS: Record<string, CouponDef> = {
   },
 };
 
-const paymentOptions: { id: Checkout["payment"]; label: string; hint: string }[] = [
-  { id: "pix", label: "Pix", hint: "Aprovação rápida na confirmação" },
-  { id: "cartao", label: "Cartão", hint: "Crédito ou débito na entrega/retirada" },
-  { id: "dinheiro", label: "Dinheiro", hint: "Informe se precisa de troco" },
+const paymentOptions: { id: Checkout["payment"]; label: string }[] = [
+  { id: "pix", label: "Pix" },
+  { id: "cartao", label: "Cartão" },
+  { id: "dinheiro", label: "Dinheiro" },
 ];
 
 const steps = [
@@ -292,7 +292,6 @@ export function CheckoutView() {
       <section className="checkout-page section-padding" data-nav-tone="dark" data-theme-color="#fff3db">
         <div className="checkout-empty">
           <h2>Seu carrinho ainda está <em>vazio.</em></h2>
-          <p>Escolha seu burger no cardápio para montar e confirmar seu pedido aqui.</p>
           <TransitionLink href="/cardapio" className="button button-red">Explorar cardápio <ArrowIcon /></TransitionLink>
         </div>
       </section>
@@ -476,7 +475,6 @@ export function CheckoutView() {
                       />
                       <span>
                         <b>{opt.label}</b>
-                        <small>{opt.hint}</small>
                       </span>
                     </label>
                   ))}
@@ -551,11 +549,6 @@ export function CheckoutView() {
                   {brand.ordersEnabled ? "Confirmar e enviar no WhatsApp" : "Finalizar pedido"} <ArrowIcon />
                 </button>
               </div>
-
-              <p className="checkout-privacy">
-                Ao finalizar, você recebe o código do pedido e o resumo completo. Veja nossa{" "}
-                <TransitionLink href="/privacidade">política de privacidade</TransitionLink>.
-              </p>
             </div>
           )}
         </form>
