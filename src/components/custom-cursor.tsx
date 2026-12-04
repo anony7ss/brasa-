@@ -14,6 +14,28 @@ export function CustomCursor() {
     const el = cursorRef.current;
     if (!el) return;
 
+    const promoteToTopLayer = () => {
+      try {
+        if (typeof el.showPopover !== "function") return;
+        if (el.matches(":popover-open")) el.hidePopover();
+        el.showPopover();
+      } catch {
+        /* Ignore if element is temporarily disconnected. */
+      }
+    };
+
+    promoteToTopLayer();
+
+    const observer = new MutationObserver((mutations) => {
+      for (const m of mutations) {
+        if (m.target instanceof HTMLDialogElement && m.target.hasAttribute("open")) {
+          promoteToTopLayer();
+          break;
+        }
+      }
+    });
+    observer.observe(document.body, { subtree: true, attributes: true, attributeFilter: ["open"] });
+
     let mouseX = -100;
     let mouseY = -100;
     let curX = -100;
@@ -65,6 +87,12 @@ export function CustomCursor() {
 
     return () => {
       if (rafId) cancelAnimationFrame(rafId);
+      observer.disconnect();
+      try {
+        if (typeof el.hidePopover === "function" && el.matches(":popover-open")) el.hidePopover();
+      } catch {
+        /* Ignore cleanup errors. */
+      }
       document.documentElement.classList.remove("has-custom-cursor");
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("pointerdown", onDown);
@@ -74,7 +102,7 @@ export function CustomCursor() {
   }, []);
 
   return (
-    <div ref={cursorRef} className="brasa-cursor" aria-hidden="true">
+    <div ref={cursorRef} popover="manual" className="brasa-cursor" aria-hidden="true">
       <span className="brasa-cursor-shape" />
     </div>
   );

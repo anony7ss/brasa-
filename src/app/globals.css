@@ -22,7 +22,8 @@ html { scroll-padding-top: 110px; background: var(--color-red); }
 .brasa-cursor { display: none; }
 @media (pointer: fine) and (hover: hover) {
   html.has-custom-cursor, html.has-custom-cursor * { cursor: none !important; }
-  .brasa-cursor { display: block; position: fixed; top: 0; left: 0; pointer-events: none; z-index: 9999; opacity: 0; will-change: transform, opacity; transition: opacity .15s ease-out; }
+  .brasa-cursor { display: block; position: fixed; top: 0; left: 0; right: auto; bottom: auto; margin: 0; padding: 0; border: 0; background: transparent; overflow: visible; pointer-events: none; z-index: 9999; opacity: 0; will-change: transform, opacity; transition: opacity .15s ease-out; }
+  .brasa-cursor:popover-open { inset: auto; top: 0; left: 0; margin: 0; padding: 0; border: 0; background: transparent; overflow: visible; }
   .brasa-cursor.is-visible { opacity: 1; }
   .brasa-cursor-shape { display: block; width: 16px; height: 16px; margin: -3px 0 0 -3px; background: var(--color-yellow); border: 2px solid var(--color-wine); border-radius: 0 56% 52% 56% / 0 52% 56% 52%; box-shadow: 0 3px 10px #2a101538; transform: rotate(8deg); transition: width .22s var(--ease-out), height .22s var(--ease-out), margin .22s var(--ease-out), border-radius .28s var(--ease-out), background-color .2s, border-color .2s, transform .22s var(--ease-out); }
   .brasa-cursor.is-hover .brasa-cursor-shape { width: 34px; height: 34px; margin: -17px 0 0 -17px; background: #e73525d9; border-color: var(--color-cream); border-radius: 56% 44% 62% 38% / 48% 58% 42% 52%; transform: rotate(-8deg); }
