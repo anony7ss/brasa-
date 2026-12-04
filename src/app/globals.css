@@ -652,9 +652,10 @@ input[type="radio"], input[type="checkbox"] { accent-color: var(--color-wine); w
   .floating-cart { right: 16px; width: 62px; height: 62px; bottom: max(16px,env(safe-area-inset-bottom)); }
   .floating-cart svg { width: 26px; height: 26px; }
   .toast { bottom: 90px; }
-  .product-dialog { max-height: 94dvh; margin: auto 0 0; width: 100%; }
-  .detail-content { padding: 25px; }
-  .detail-image { height: 220px; }
+  .product-dialog { width: 100%; max-width: 100%; height: 100dvh; max-height: 100dvh; margin: 0; border-radius: 0; }
+  .product-dialog .dialog-close { top: calc(16px + env(safe-area-inset-top, 0px)); right: 16px; }
+  .detail-content { padding: 24px 20px calc(28px + env(safe-area-inset-bottom, 0px)); }
+  .detail-image { height: calc(220px + env(safe-area-inset-top, 0px)); padding-top: calc(18px + env(safe-area-inset-top, 0px)); }
   .detail-image img { max-height: 190px; }
   .detail-content h2 { font-size: 29px; }
   .detail-actions { gap: 12px; flex-wrap: wrap; }
