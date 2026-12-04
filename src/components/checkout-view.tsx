@@ -371,7 +371,7 @@ export function CheckoutView() {
           </div>
 
           <div className="pix-copy-box">
-            <input type="text" readOnly value={pixStage.payload} aria-label="Código Pix Copia e Cola" />
+            <input id="pix-payload" name="pixPayload" type="text" readOnly value={pixStage.payload} aria-label="Código Pix Copia e Cola" />
             <button type="button" onClick={copyPixCode}>
               {pixCopied ? "Copiado!" : "Copiar código"}
             </button>
@@ -543,14 +543,14 @@ export function CheckoutView() {
               <fieldset className="delivery-choice">
                 <legend>Como você quer receber?</legend>
                 <label className={details.method === "retirada" ? "is-selected" : ""}>
-                  <input type="radio" name="method" value="retirada" checked={details.method === "retirada"} onChange={() => update("method", "retirada")} />
+                  <input id="method-retirada" type="radio" name="method" value="retirada" checked={details.method === "retirada"} onChange={() => update("method", "retirada")} />
                   <span>
                     <b>Retirar no balcão</b>
                     <small>Grátis · ~15–20 min</small>
                   </span>
                 </label>
                 <label className={details.method === "entrega" ? "is-selected" : ""}>
-                  <input type="radio" name="method" value="entrega" checked={details.method === "entrega"} onChange={() => update("method", "entrega")} />
+                  <input id="method-entrega" type="radio" name="method" value="entrega" checked={details.method === "entrega"} onChange={() => update("method", "entrega")} />
                   <span>
                     <b>Entrega em casa</b>
                     <small>{money(DELIVERY_FEE)} · ~30–40 min</small>
@@ -562,6 +562,7 @@ export function CheckoutView() {
                 <label className="field">
                   Seu nome
                   <input
+                    id="checkout-name"
                     name="name"
                     autoComplete="given-name"
                     value={details.name}
@@ -577,6 +578,7 @@ export function CheckoutView() {
                 <label className="field">
                   WhatsApp <span className="optional">(opcional)</span>
                   <input
+                    id="checkout-phone"
                     name="phone"
                     type="tel"
                     autoComplete="tel"
@@ -592,6 +594,7 @@ export function CheckoutView() {
                 <label className="field">
                   Endereço completo
                   <textarea
+                    id="checkout-address"
                     name="address"
                     autoComplete="street-address"
                     maxLength={240}
@@ -608,6 +611,8 @@ export function CheckoutView() {
               <label className="field">
                 Observações <span className="optional">(opcional)</span>
                 <textarea
+                  id="checkout-note"
+                  name="note"
                   maxLength={300}
                   value={details.note}
                   placeholder="Ponto de referência, portão, sem cebola..."
@@ -640,6 +645,8 @@ export function CheckoutView() {
                 </div>
                 <div className="coupon-row">
                   <input
+                    id="checkout-coupon"
+                    name="coupon"
                     type="text"
                     value={couponInput}
                     maxLength={24}
@@ -666,6 +673,8 @@ export function CheckoutView() {
                 </div>
                 <label className="cashback-toggle">
                   <input
+                    id="checkout-cashback"
+                    name="useCashback"
                     type="checkbox"
                     checked={useCashback}
                     disabled={cashbackBalance <= 0}
@@ -681,6 +690,7 @@ export function CheckoutView() {
                   {paymentOptions.map((opt) => (
                     <label key={opt.id} className={details.payment === opt.id ? "is-selected" : ""}>
                       <input
+                        id={`payment-${opt.id}`}
                         type="radio"
                         name="payment"
                         value={opt.id}
@@ -709,6 +719,8 @@ export function CheckoutView() {
                 <label className="field">
                   Troco para quanto? <span className="optional">(opcional)</span>
                   <input
+                    id="checkout-change"
+                    name="changeFor"
                     type="text"
                     value={details.changeFor}
                     maxLength={40}
@@ -778,7 +790,7 @@ export function CheckoutView() {
               return (
                 <li key={line.key} className="checkout-item-card">
                   <div className="checkout-item-img">
-                    <Image src={product.image} alt={product.name} width={120} height={100} />
+                    <Image src={product.image} alt={product.name} width={120} height={100} loading="eager" />
                   </div>
                   <div className="checkout-item-info">
                     <div className="checkout-item-top">
@@ -807,7 +819,7 @@ export function CheckoutView() {
               <div className="upsell-grid">
                 {upsellItems.map((item) => (
                   <button key={item.id} type="button" className="upsell-card" onClick={() => cart.add(item.id, 1)}>
-                    <Image src={item.image} alt={item.name} width={44} height={44} />
+                    <Image src={item.image} alt={item.name} width={44} height={44} loading="eager" />
                     <div>
                       <b>{item.name}</b>
                       <small>{money(item.price)}</small>

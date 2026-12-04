@@ -100,6 +100,8 @@ export function ContactForm() {
       <label className="field">
         Seu nome
         <input
+          id="contact-name"
+          name="name"
           autoComplete="given-name"
           maxLength={80}
           placeholder="Como podemos te chamar?"
@@ -114,6 +116,8 @@ export function ContactForm() {
       <label className="field">
         E-mail ou WhatsApp para retorno
         <input
+          id="contact-reply"
+          name="replyTo"
           maxLength={120}
           placeholder="voce@exemplo.com ou (11) 99999-9999"
           value={values.replyTo}
@@ -127,6 +131,8 @@ export function ContactForm() {
       <label className="field">
         Assunto
         <select
+          id="contact-subject"
+          name="subject"
           value={values.subject}
           onChange={(e) => change("subject", e.target.value as ContactValues["subject"])}
         >
@@ -140,6 +146,8 @@ export function ContactForm() {
       <label className="field">
         Sua mensagem
         <textarea
+          id="contact-message"
+          name="message"
           rows={4}
           maxLength={1200}
           placeholder="Escreva aqui o que você precisa..."

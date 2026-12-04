@@ -42,6 +42,7 @@ export default function AboutPage() {
             width={850}
             height={1100}
             sizes="(max-width: 700px) 90vw, 44vw"
+            loading="eager"
           />
         </div>
         <div className="manifesto-copy" data-reveal>
