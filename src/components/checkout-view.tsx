@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import { brand } from "@/config/brand";
 import { extras, money, productById, products } from "@/data/products";
-import { checkoutSchema, orderMessage, unitPrice, type Checkout, type OrderPricing } from "@/lib/order";
+import { checkoutSchema, orderMessage, unitPrice, type CartLine, type Checkout, type OrderPricing } from "@/lib/order";
 import { useCart } from "@/providers/cart-provider";
 import { TransitionLink } from "@/providers/transition-provider";
 import { ArrowIcon, FlameIcon, PlusIcon } from "./icons";
@@ -55,6 +55,58 @@ function generateOrderCode() {
   return `BRS-${String(1000 + (Date.now() % 9000))}`;
 }
 
+function buildPixPayload(code: string, totalCents: number) {
+  const value = (totalCents / 100).toFixed(2);
+  return `00020126580014BR.GOV.BCB.PIX0136brasa-burger-pix-${code}520400005303986540${value.length}${value}5802BR5912BRASA BURGER6012PORTO ALEGRE62070503${code}6304A1B2`;
+}
+
+function FakePixQr({ seed }: { seed: string }) {
+  const size = 21;
+  const cells: boolean[] = [];
+  let hash = 2166136261;
+  for (let i = 0; i < seed.length; i++) {
+    hash ^= seed.charCodeAt(i);
+    hash = Math.imul(hash, 16777619);
+  }
+  const inFinder = (r: number, c: number) =>
+    (r < 7 && c < 7) || (r < 7 && c >= size - 7) || (r >= size - 7 && c < 7);
+  const finderPixel = (r: number, c: number) => {
+    const lr = r >= size - 7 ? r - (size - 7) : r;
+    const lc = c >= size - 7 ? c - (size - 7) : c;
+    if (lr === 0 || lr === 6 || lc === 0 || lc === 6) return true;
+    if (lr >= 2 && lr <= 4 && lc >= 2 && lc <= 4) return true;
+    return false;
+  };
+  for (let r = 0; r < size; r++) {
+    for (let c = 0; c < size; c++) {
+      if (inFinder(r, c)) {
+        cells.push(finderPixel(r, c));
+      } else {
+        hash ^= r * 31 + c * 17;
+        hash = Math.imul(hash, 16777619);
+        cells.push((hash >>> 0) % 10 < 5);
+      }
+    }
+  }
+  return (
+    <svg viewBox={`0 0 ${size} ${size}`} className="pix-qr-svg" aria-label="QR Code Pix para pagamento">
+      <rect width={size} height={size} fill="#fff" />
+      {cells.map((on, idx) =>
+        on ? <rect key={idx} x={idx % size} y={Math.floor(idx / size)} width="1" height="1" fill="#471c24" /> : null,
+      )}
+    </svg>
+  );
+}
+
+type ConfirmedOrder = {
+  code: string;
+  message: string;
+  items: CartLine[];
+  details: Checkout;
+  pricing: OrderPricing;
+  pixPaid: boolean;
+};
+
 export function CheckoutView() {
   const cart = useCart();
   const [step, setStep] = useState<1 | 2 | 3>(1);
@@ -74,25 +126,42 @@ export function CheckoutView() {
   const [couponFeedback, setCouponFeedback] = useState<{ type: "ok" | "err"; text: string } | null>(null);
   const [cashbackBalance, setCashbackBalance] = useState<number>(500);
   const [useCashback, setUseCashback] = useState(false);
-  const [sending, setSending] = useState(false);
-  const [confirmed, setConfirmed] = useState<{
+
+  const [pixStage, setPixStage] = useState<{
     code: string;
-    message: string;
+    payload: string;
     details: Checkout;
     pricing: OrderPricing;
+    items: CartLine[];
   } | null>(null);
+  const [pixCopied, setPixCopied] = useState(false);
+  const [pixSeconds, setPixSeconds] = useState(600);
+
+  const [sendingStage, setSendingStage] = useState<string | null>(null);
+  const [confirmed, setConfirmed] = useState<ConfirmedOrder | null>(null);
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     try {
-      const saved = Number(localStorage.getItem(CASHBACK_STORAGE_KEY));
-      if (Number.isFinite(saved) && saved >= 0 && localStorage.getItem(CASHBACK_STORAGE_KEY) !== null) {
-        queueMicrotask(() => setCashbackBalance(Math.round(saved)));
+      const saved = localStorage.getItem(CASHBACK_STORAGE_KEY);
+      if (saved !== null) {
+        const parsed = Number(saved);
+        if (Number.isFinite(parsed) && parsed >= 0) {
+          queueMicrotask(() => setCashbackBalance(Math.round(parsed)));
+        }
       }
     } catch {
       /* Ignore storage restrictions */
     }
   }, []);
+
+  useEffect(() => {
+    if (!pixStage) return;
+    const interval = setInterval(() => {
+      setPixSeconds((s) => (s > 0 ? s - 1 : 0));
+    }, 1000);
+    return () => clearInterval(interval);
+  }, [pixStage]);
 
   const subtotal = cart.total;
   const baseDeliveryFee = details.method === "entrega" ? DELIVERY_FEE : 0;
@@ -116,9 +185,9 @@ export function CheckoutView() {
     total,
   };
 
-  const upsellItems = products.filter(
-    (p) => (p.category === "Bebidas" || p.category === "Acompanhamentos") && !cart.items.some((i) => i.productId === p.id),
-  ).slice(0, 2);
+  const upsellItems = products
+    .filter((p) => (p.category === "Bebidas" || p.category === "Acompanhamentos") && !cart.items.some((i) => i.productId === p.id))
+    .slice(0, 2);
 
   const update = <K extends keyof Checkout>(field: K, value: Checkout[K]) => {
     setDetails((current) => ({ ...current, [field]: value }));
@@ -148,10 +217,7 @@ export function CheckoutView() {
       return;
     }
     if (found.code === "FRETEGRATIS" && details.method !== "entrega") {
-      setCouponFeedback({
-        type: "err",
-        text: "FRETEGRATIS aplica na modalidade Entrega.",
-      });
+      setCouponFeedback({ type: "err", text: "FRETEGRATIS aplica na modalidade Entrega." });
       return;
     }
     setAppliedCoupon(found.code);
@@ -186,20 +252,22 @@ export function CheckoutView() {
     setStep(next);
   };
 
-  const handleConfirm = (event: React.FormEvent) => {
-    event.preventDefault();
-    if (sending) return;
-    const result = checkoutSchema.safeParse(details);
-    if (!result.success) {
-      setErrors(Object.fromEntries(result.error.issues.map((issue) => [String(issue.path[0]), issue.message])));
-      setStep(1);
-      return;
-    }
-    if (!cart.items.length) return;
-    setSending(true);
-    const message = orderMessage(brand.name, cart.items, result.data, pricing);
-    const code = generateOrderCode();
-    const nextBalance = Math.max(0, cashbackBalance - cashbackUsed + cashbackEarned);
+  const finalizeWithAnimation = (
+    orderCode: string,
+    orderItems: CartLine[],
+    orderDetails: Checkout,
+    orderPricing: OrderPricing,
+    isPix: boolean,
+  ) => {
+    setPixStage(null);
+    setSendingStage(isPix ? "Verificando pagamento Pix..." : "Enviando pedido para a cozinha...");
+    const message = orderMessage(brand.name, orderItems, orderDetails, orderPricing);
+    const nextBalance = Math.max(0, cashbackBalance - orderPricing.cashbackUsed + orderPricing.cashbackEarned);
+
+    setTimeout(() => {
+      setSendingStage("Acendendo a brasa e gerando comanda...");
+    }, 650);
+
     setTimeout(() => {
       setCashbackBalance(nextBalance);
       try {
@@ -207,9 +275,56 @@ export function CheckoutView() {
       } catch {
         /* Ignore storage restrictions */
       }
-      setSending(false);
-      setConfirmed({ code, message, details: result.data, pricing });
-    }, 1350);
+      setSendingStage(null);
+      setConfirmed({
+        code: orderCode,
+        message,
+        items: orderItems,
+        details: orderDetails,
+        pricing: orderPricing,
+        pixPaid: isPix,
+      });
+    }, 1450);
+  };
+
+  const handleConfirm = (event: React.FormEvent) => {
+    event.preventDefault();
+    if (sendingStage) return;
+    const result = checkoutSchema.safeParse(details);
+    if (!result.success) {
+      setErrors(Object.fromEntries(result.error.issues.map((issue) => [String(issue.path[0]), issue.message])));
+      setStep(1);
+      return;
+    }
+    if (!cart.items.length) return;
+    const code = generateOrderCode();
+    const snapshotItems = [...cart.items];
+
+    if (result.data.payment === "pix" && pricing.total > 0) {
+      setPixSeconds(600);
+      setPixCopied(false);
+      setPixStage({
+        code,
+        payload: buildPixPayload(code, pricing.total),
+        details: result.data,
+        pricing,
+        items: snapshotItems,
+      });
+      return;
+    }
+
+    finalizeWithAnimation(code, snapshotItems, result.data, pricing, false);
+  };
+
+  const copyPixCode = async () => {
+    if (!pixStage) return;
+    try {
+      await navigator.clipboard.writeText(pixStage.payload);
+      setPixCopied(true);
+      setTimeout(() => setPixCopied(false), 2400);
+    } catch {
+      /* Clipboard may be unavailable */
+    }
   };
 
   const copySummary = async () => {
@@ -219,60 +334,156 @@ export function CheckoutView() {
       setCopied(true);
       setTimeout(() => setCopied(false), 2400);
     } catch {
-      /* Clipboard may be unavailable on non-HTTPS origins */
+      /* Clipboard may be unavailable */
     }
   };
 
-  if (sending) {
+  if (sendingStage) {
     return (
       <section className="checkout-page section-padding" data-nav-tone="dark" data-theme-color="#fff3db">
         <div className="checkout-sending" role="status" aria-live="polite">
-          <div className="sending-flame"><FlameIcon /></div>
-          <h2>Enviando seu <em>pedido...</em></h2>
-          <p>Confirmando os itens na chapa e registrando seu cashback.</p>
-          <div className="sending-bar" aria-hidden="true"><span /></div>
+          <div className="sending-ember">
+            <FlameIcon />
+            <span className="sending-ring" aria-hidden="true" />
+          </div>
+          <h2>{sendingStage}</h2>
+          <div className="sending-dots" aria-hidden="true"><i /><i /><i /></div>
+        </div>
+      </section>
+    );
+  }
+
+  if (pixStage) {
+    const mins = String(Math.floor(pixSeconds / 60)).padStart(2, "0");
+    const secs = String(pixSeconds % 60).padStart(2, "0");
+    return (
+      <section className="checkout-page section-padding" data-nav-tone="dark" data-theme-color="#fff3db">
+        <div className="checkout-pix-card">
+          <div className="pix-head">
+            <span className="confirmed-badge"><FlameIcon /><span>PIX · #{pixStage.code}</span></span>
+            <span className="pix-timer">Expira em {mins}:{secs}</span>
+          </div>
+          <h2>Pague com <em>Pix</em></h2>
+          <div className="pix-amount">{money(pixStage.pricing.total)}</div>
+
+          <div className="pix-qr-box">
+            <FakePixQr seed={`${pixStage.code}-${pixStage.pricing.total}`} />
+          </div>
+
+          <div className="pix-copy-box">
+            <input type="text" readOnly value={pixStage.payload} aria-label="Código Pix Copia e Cola" />
+            <button type="button" onClick={copyPixCode}>
+              {pixCopied ? "Copiado!" : "Copiar código"}
+            </button>
+          </div>
+
+          <div className="pix-actions">
+            <button
+              type="button"
+              className="button button-red"
+              onClick={() => finalizeWithAnimation(pixStage.code, pixStage.items, pixStage.details, pixStage.pricing, true)}
+            >
+              Já paguei <ArrowIcon />
+            </button>
+            <button
+              type="button"
+              className="pix-back-link"
+              onClick={() => {
+                setPixStage(null);
+                setStep(2);
+              }}
+            >
+              Escolher outra forma de pagamento
+            </button>
+          </div>
         </div>
       </section>
     );
   }
 
   if (confirmed) {
+    const paymentLabel =
+      confirmed.details.payment === "pix"
+        ? confirmed.pixPaid
+          ? "Pix · Pago"
+          : "Pix"
+        : confirmed.details.payment === "cartao"
+          ? `Cartão (${confirmed.details.cardMode === "debito" ? "Débito" : "Crédito"})`
+          : confirmed.details.changeFor
+            ? `Dinheiro (Troco p/ ${confirmed.details.changeFor})`
+            : "Dinheiro";
+
     return (
       <section className="checkout-page section-padding" data-nav-tone="dark" data-theme-color="#fff3db">
         <div className="checkout-confirmed">
-          <div className="confirmed-badge"><FlameIcon /><span>PEDIDO #{confirmed.code}</span></div>
-          <h2>Tudo certo, <em>{confirmed.details.name}.</em></h2>
-          <p className="confirmed-lead">
-            Pedido confirmado! Acompanhe as etapas abaixo enquanto preparamos tudo na brasa.
-          </p>
+          <div className="confirmed-top-row">
+            <span className="confirmed-badge"><FlameIcon /><span>PEDIDO #{confirmed.code}</span></span>
+            <span className="confirmed-eta">
+              {confirmed.details.method === "entrega" ? "Entrega · ~30–40 min" : "Retirada · ~15–20 min"}
+            </span>
+          </div>
+          <h2>Pedido na <em>brasa,</em> {confirmed.details.name}.</h2>
 
-          <div className="confirmed-tracker" aria-label="Status do pedido">
-            <div className="tracker-step is-active">
-              <b>1. Pedido recebido</b>
-              <span>Agora</span>
+          <div className="receipt-card">
+            <div className="receipt-section">
+              <span className="receipt-label">ITENS</span>
+              <ul>
+                {confirmed.items.map((line) => {
+                  const product = productById(line.productId);
+                  const lineExtras = extras.filter((e) => line.extras.includes(e.id)).map((e) => e.name);
+                  return (
+                    <li key={line.key}>
+                      <div>
+                        <b>{line.quantity}× {product?.name}</b>
+                        {lineExtras.length > 0 && <small>+ {lineExtras.join(", ")}</small>}
+                        {line.note && <small>Obs.: {line.note}</small>}
+                      </div>
+                      <span>{money(unitPrice(line) * line.quantity)}</span>
+                    </li>
+                  );
+                })}
+              </ul>
             </div>
-            <div className="tracker-step">
-              <b>2. Na brasa</b>
-              <span>~15 min</span>
+
+            <div className="receipt-totals">
+              <div><span>Subtotal</span><span>{money(confirmed.pricing.subtotal)}</span></div>
+              <div>
+                <span>{confirmed.details.method === "entrega" ? "Entrega" : "Retirada"}</span>
+                <span>{confirmed.pricing.deliveryFee > 0 ? money(confirmed.pricing.deliveryFee) : "Grátis"}</span>
+              </div>
+              {confirmed.pricing.couponDiscount > 0 && (
+                <div className="is-saving"><span>Cupom {confirmed.pricing.couponCode}</span><span>- {money(confirmed.pricing.couponDiscount)}</span></div>
+              )}
+              {confirmed.pricing.cashbackUsed > 0 && (
+                <div className="is-saving"><span>Cashback usado</span><span>- {money(confirmed.pricing.cashbackUsed)}</span></div>
+              )}
+              <div className="receipt-grand">
+                <span>Total</span>
+                <strong>{money(confirmed.pricing.total)}</strong>
+              </div>
             </div>
-            <div className="tracker-step">
-              <b>3. {confirmed.details.method === "entrega" ? "Saiu p/ entrega" : "Pronto no balcão"}</b>
-              <span>{confirmed.details.method === "entrega" ? "~35 min" : "~20 min"}</span>
+
+            <div className="receipt-meta">
+              <div>
+                <span className="receipt-label">PAGAMENTO</span>
+                <p>{paymentLabel}</p>
+              </div>
+              <div>
+                <span className="receipt-label">{confirmed.details.method === "entrega" ? "ENDEREÇO" : "LOCAL"}</span>
+                <p>{confirmed.details.method === "entrega" ? confirmed.details.address : "Balcão · Centro, Porto Alegre"}</p>
+              </div>
             </div>
+
+            {confirmed.pricing.cashbackEarned > 0 && (
+              <div className="receipt-cashback">
+                +{money(confirmed.pricing.cashbackEarned)} de cashback adicionado · Saldo atual: <strong>{money(cashbackBalance)}</strong>
+              </div>
+            )}
           </div>
 
-          {confirmed.pricing.cashbackEarned > 0 && (
-            <div className="confirmed-cashback">
-              +{money(confirmed.pricing.cashbackEarned)} de cashback creditado · Saldo atual: <strong>{money(cashbackBalance)}</strong>
-            </div>
-          )}
-
-          <div className="confirmed-summary">
-            <pre>{confirmed.message}</pre>
-          </div>
           <div className="confirmed-actions">
             <button type="button" className="button button-yellow" onClick={copySummary}>
-              {copied ? "Resumo copiado!" : "Copiar resumo do pedido"}
+              {copied ? "Comprovante copiado!" : "Copiar comprovante"}
             </button>
             <TransitionLink
               href="/cardapio"
@@ -549,7 +760,7 @@ export function CheckoutView() {
               <div className="checkout-step-actions is-split">
                 <button type="button" className="button button-yellow" onClick={() => setStep(2)}>Voltar</button>
                 <button type="submit" className="button button-red">
-                  Finalizar pedido <ArrowIcon />
+                  {details.payment === "pix" && pricing.total > 0 ? "Gerar Pix e pagar" : "Finalizar pedido"} <ArrowIcon />
                 </button>
               </div>
             </div>
