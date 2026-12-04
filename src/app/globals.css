@@ -128,7 +128,6 @@ input:focus, input:focus-visible, textarea:focus, textarea:focus-visible, select
 .editorial-copy .text-link { margin-top: 15px; }
 .ingredient-story { position: relative; min-height: min(760px, 100svh); height: 100svh; display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.32fr); gap: clamp(28px, 4.5vw, 72px); align-items: center; background: var(--color-wine); color: var(--color-cream); padding: clamp(72px, 8vh, 96px) var(--page-gutter); overflow: clip; }
 .ingredient-heading { position: relative; z-index: 2; max-width: 500px; }
-.ingredient-eyebrow { color: var(--color-yellow); margin-bottom: 18px; }
 .ingredient-heading h2 { font-size: clamp(46px, 5.8vw, 90px); }
 .ingredient-heading h2 em { color: var(--color-yellow); }
 .ingredient-heading p { margin-top: 26px; font-size: clamp(16px, 1.25vw, 18px); line-height: 1.6; opacity: .92; max-width: 430px; }

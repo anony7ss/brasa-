@@ -256,7 +256,6 @@ export function IngredientStory({ full = false }: { full?: boolean }) {
   }, { scope: root, dependencies: [enabled], revertOnUpdate: true });
   return <section className={`ingredient-story ${full ? "full-story" : ""}`} ref={root} data-nav-tone="light" data-theme-color="#471c24">
     <div className="ingredient-heading">
-      <span className="eyebrow ingredient-eyebrow">06 CAMADAS · NA BRASA</span>
       <h2 data-split>O sabor tem<br /><em>camadas.</em></h2>
       <p>Cada camada entra na temperatura certa para equilibrar crocância, acidez e suculência — do primeiro contato ao último molho.</p>
       <TransitionLink href={full ? "/cardapio" : "/ingredientes"} className="text-link ingredient-link">
