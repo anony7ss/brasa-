@@ -200,8 +200,9 @@ input:focus, input:focus-visible, textarea:focus, textarea:focus-visible, select
 .cta-copy .button { margin-top: 40px; }
 .cta-image { position: absolute; width: 55%; max-width: 850px; right: -3%; top: 7%; will-change: transform; }
 .cta-image img { transform: rotate(13deg); width: 100%; }
-.cta-sticker { position: absolute; right: 34%; top: 12%; padding: 18px 27px; background: var(--color-wine); font-family: var(--font-display); font-size: 20px; transform: rotate(10deg); z-index: 3; display: flex; gap: 15px; }
-.cta-sticker svg { width: 26px; }
+.cta-scribble { position: absolute; right: 35%; top: 10%; transform: rotate(-10deg); z-index: 3; color: var(--color-yellow); pointer-events: none; }
+.cta-scribble svg { width: 84px; stroke: currentColor; stroke-width: 2.3; fill: none; margin-left: 16px; }
+.cta-scribble span { display: block; font-size: 19px; font-weight: 600; line-height: 1.05; }
 .final-cta .organic-divider { color: var(--color-wine); }
 .footer { position: relative; z-index: 6; margin-top: -1px; background: var(--color-wine); color: var(--color-cream); padding: 44px var(--page-gutter) calc(22px + env(safe-area-inset-bottom, 0px)); overflow: clip; }
 .footer-top { display: flex; justify-content: space-between; align-items: center; padding-bottom: 22px; }
@@ -626,7 +627,9 @@ input[type="radio"], input[type="checkbox"] { accent-color: var(--color-wine); w
   .cta-copy h2 { font-size: clamp(58px,15vw,100px); }
   .cta-copy .button { margin-top: 25px; }
   .cta-image { width: 92%; right: -10%; top: 46%; }
-  .cta-sticker { top: 55%; right: auto; left: 6%; font-size: 16px; padding: 14px 18px; }
+  .cta-scribble { top: 53%; right: auto; left: 6%; }
+  .cta-scribble svg { width: 52px; margin-left: 8px; }
+  .cta-scribble span { font-size: 14px; }
   .footer { padding: 36px 24px calc(20px + env(safe-area-inset-bottom, 0px)); }
   .footer-top { display: block; padding-bottom: 18px; }
   .footer-top p { font-size: 9px; }
