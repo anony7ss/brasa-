@@ -279,4 +279,7 @@ export function StickerInteraction({ children, className = "" }: { children: Rea
   }, { scope: ref, dependencies: [enabled], revertOnUpdate: true });
   return <div ref={ref} className={`sticker ${className}`}>{children}</div>;
 }
-export function BackToTop() { return <button className="top-button" onClick={() => { if (matchMedia("(prefers-reduced-motion: reduce)").matches) window.scrollTo(0, 0); else gsap.to(window, { scrollTo: 0, duration: 0.9, ease: "power3.inOut", onComplete: () => document.getElementById("main")?.focus({ preventScroll: true }) }); }}>Lá pra cima <span aria-hidden="true">↑</span></button>; }
+export function BackToTop() {
+  const enabled = useMotionEnabled();
+  return <button className="top-button" onClick={() => { if (!enabled) window.scrollTo(0, 0); else gsap.to(window, { scrollTo: 0, duration: 0.9, ease: "power3.inOut", onComplete: () => document.getElementById("main")?.focus({ preventScroll: true }) }); }}>Lá pra cima <span aria-hidden="true">↑</span></button>;
+}
