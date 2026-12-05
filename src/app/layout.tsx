@@ -8,6 +8,7 @@ import { SmoothScrollProvider, AnimatedPreloader } from "@/components/motion-sys
 import { AdaptiveNavbar } from "@/components/navigation";
 import { AnimatedFooter } from "@/components/footer";
 import { CartDrawer } from "@/components/cart-drawer";
+import { CookieBanner } from "@/components/cookie-banner";
 import { CustomCursor } from "@/components/custom-cursor";
 import ThemeColor from "@/components/theme-color";
 import "./globals.css";
@@ -25,5 +26,5 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#e73525" };
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const schema = brand.siteUrl && brand.address ? { "@context": "https://schema.org", "@type": "Restaurant", name: brand.name, url: brand.siteUrl, servesCuisine: "Hambúrgueres", menu: `${brand.siteUrl}/cardapio`, address: { "@type": "PostalAddress", streetAddress: brand.address, ...(brand.city ? { addressLocality: brand.city } : {}) }, ...(brand.whatsapp ? { telephone: `+${brand.whatsapp}` } : {}) } : null;
-  return <html lang="pt-BR" data-scroll-behavior="smooth" data-motion="full" className={`${display.variable} ${sans.variable}`} suppressHydrationWarning><body><script dangerouslySetInnerHTML={{ __html: `(function(){try{var p=localStorage.getItem("brasa:motion");document.documentElement.dataset.motion=p==="reduce"?"reduce":"full";}catch(e){document.documentElement.dataset.motion="full";}})();` }}/><ThemeColor/><CustomCursor/><CartProvider><TransitionProvider><SmoothScrollProvider><AdaptiveNavbar/><main id="main" tabIndex={-1}>{children}</main><AnimatedFooter/></SmoothScrollProvider><CartDrawer/><AnimatedPreloader/></TransitionProvider></CartProvider>{schema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }}/>}</body></html>;
+  return <html lang="pt-BR" data-scroll-behavior="smooth" data-motion="full" className={`${display.variable} ${sans.variable}`} suppressHydrationWarning><body><script dangerouslySetInnerHTML={{ __html: `(function(){try{var p=localStorage.getItem("brasa:motion");document.documentElement.dataset.motion=p==="reduce"?"reduce":"full";}catch(e){document.documentElement.dataset.motion="full";}})();` }}/><ThemeColor/><CustomCursor/><CartProvider><TransitionProvider><SmoothScrollProvider><AdaptiveNavbar/><main id="main" tabIndex={-1}>{children}</main><AnimatedFooter/></SmoothScrollProvider><CartDrawer/><CookieBanner/><AnimatedPreloader/></TransitionProvider></CartProvider>{schema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }}/>}</body></html>;
 }

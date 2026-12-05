@@ -26,7 +26,7 @@ export default function MenuPage() {
             height={770}
             alt="Hambúrguer com queijo, picles e salada"
             sizes="(max-width: 700px) 80vw, 45vw"
-            preload
+            loading="eager"
           />
           <StarIcon className="menu-hero-star" />
         </div>

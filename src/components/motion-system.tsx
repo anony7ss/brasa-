@@ -131,11 +131,15 @@ export function AnimatedPreloader() {
   useGSAP(() => {
     if (!ready || !mounted || !root.current) return;
     if (!enabled) {
+      document.documentElement.dataset.preloader = "done";
+      window.dispatchEvent(new Event("brasa:preloader-done"));
       setMounted(false);
       return;
     }
     const tl = gsap.timeline({
       onComplete: () => {
+        document.documentElement.dataset.preloader = "done";
+        window.dispatchEvent(new Event("brasa:preloader-done"));
         setMounted(false);
         ScrollTrigger.refresh();
       },
