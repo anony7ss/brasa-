@@ -78,13 +78,20 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
 }
 
 export function AnimatedPreloader() {
+  const pathname = usePathname();
+  const isBio = pathname === "/bio";
   const enabled = useMotionEnabled();
   const root = useRef<HTMLDivElement>(null);
   const bar = useRef<HTMLDivElement>(null);
-  const [mounted, setMounted] = useState(true);
-  const [ready, setReady] = useState(false);
+  const [mounted, setMounted] = useState(!isBio);
+  const [ready, setReady] = useState(isBio);
 
   useEffect(() => {
+    if (isBio) {
+      document.documentElement.dataset.preloader = "done";
+      window.dispatchEvent(new Event("brasa:preloader-done"));
+      return;
+    }
     let disposed = false;
     const minWait = new Promise((resolve) => setTimeout(resolve, 1950));
     const images = Array.from(document.images);
@@ -104,10 +111,10 @@ export function AnimatedPreloader() {
       disposed = true;
       clearTimeout(maxTimeout);
     };
-  }, []);
+  }, [isBio]);
 
   useGSAP(() => {
-    if (!enabled || !mounted || !root.current) return;
+    if (isBio || !enabled || !mounted || !root.current) return;
     gsap.fromTo(
       ".loader-layer",
       { y: -55, opacity: 0, scale: 0.88, rotation: -4 },
@@ -129,7 +136,7 @@ export function AnimatedPreloader() {
   }, { scope: root, dependencies: [enabled, mounted] });
 
   useGSAP(() => {
-    if (!ready || !mounted || !root.current) return;
+    if (isBio || !ready || !mounted || !root.current) return;
     if (!enabled) {
       document.documentElement.dataset.preloader = "done";
       window.dispatchEvent(new Event("brasa:preloader-done"));
@@ -155,7 +162,7 @@ export function AnimatedPreloader() {
       });
   }, { scope: root, dependencies: [ready, enabled, mounted] });
 
-  if (!mounted) return null;
+  if (isBio || !mounted) return null;
   return (
     <div className="preloader" ref={root} aria-hidden="true">
       <div className="loader-stack">
