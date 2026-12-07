@@ -656,6 +656,24 @@ input[type="radio"], input[type="checkbox"] { accent-color: var(--color-wine); w
 .bio-social-btn:hover { transform: translateY(-3px); background: var(--color-yellow); color: var(--color-wine); border-color: var(--color-yellow); }
 .bio-social-btn svg { width: 21px; height: 21px; }
 .bio-divider { color: var(--color-wine); }
+.units-hero { position: relative; background: var(--color-red); color: var(--color-cream); padding: clamp(135px, 16vh, 175px) var(--page-gutter) clamp(88px, 10vw, 120px); overflow: clip; }
+.units-hero-inner { max-width: 720px; position: relative; z-index: 2; }
+.units-hero .eyebrow { color: var(--color-yellow); margin-bottom: 14px; }
+.units-hero h1 { font-size: clamp(48px, 6.8vw, 96px); }
+.units-hero h1 em { color: var(--color-yellow); }
+.units-hero p { margin: 20px 0 30px; font-size: clamp(16px, 1.4vw, 19px); max-width: 520px; line-height: 1.55; }
+.units-hero-star { position: absolute; right: 7%; bottom: 18%; width: 58px; color: var(--color-yellow); }
+.units-section { background: var(--color-cream); }
+.units-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; align-items: stretch; }
+.unit-card { display: flex; flex-direction: column; padding: 28px 26px; border-radius: 26px; background: #fffaf0; color: var(--color-wine); border: 1.5px solid #471c2418; box-shadow: 0 12px 30px #471c240c; }
+.unit-card .eyebrow { margin-bottom: 10px; color: var(--color-red); }
+.unit-card h2 { font-size: clamp(24px, 2.2vw, 32px); margin-bottom: 12px; color: var(--color-wine); }
+.unit-card > p { font-size: 14px; line-height: 1.55; opacity: .88; margin-bottom: 20px; }
+.unit-meta { margin: 0 0 24px; padding: 14px 0; border-block: 1px solid #471c2418; display: flex; flex-direction: column; gap: 10px; }
+.unit-meta dt { font-size: 10px; font-weight: 700; letter-spacing: .14em; color: var(--color-red); }
+.unit-meta dd { margin: 2px 0 0; font-size: 13.5px; font-weight: 600; }
+.unit-actions { margin-top: auto; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+.unit-actions .button { width: 100%; }
 .not-found { min-height: 85svh; padding: 180px var(--page-gutter) 80px; text-align: center; background: var(--color-yellow); }
 .not-found h1 { font-size: clamp(38px, 6vw, 90px); }
 .not-found p { margin: 25px auto; max-width: 500px; }
@@ -883,6 +901,9 @@ input[type="radio"], input[type="checkbox"] { accent-color: var(--color-wine); w
   .bio-page { padding: 98px 20px 84px; }
   .bio-link-card { padding: 14px 18px; }
   .bio-link-card strong { font-size: 13.5px; }
+  .units-hero { padding: 125px 24px 76px; }
+  .units-hero-star { width: 40px; right: 6%; bottom: 12%; }
+  .units-grid { grid-template-columns: 1fr; }
 }
 @media (min-width: 500px) and (max-width: 767px) { .hero-product { width: 88%; margin: -6px auto 0; } .editorial-collage { height: 420px; } .final-cta { min-height: 900px; } .menu-hero { min-height: 900px; } }
 /* Fit compact phones without changing the established larger layouts. */

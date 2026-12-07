@@ -74,8 +74,6 @@ export function AdaptiveNavbar() {
       }
     };
 
-    let regions = Array.from(document.querySelectorAll<HTMLElement>("[data-nav-tone]"));
-
     const update = () => {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
@@ -88,21 +86,21 @@ export function AdaptiveNavbar() {
           setHidden(true);
         }
         lastY = y;
-        if (regions.length === 0) {
-          regions = Array.from(document.querySelectorAll<HTMLElement>("[data-nav-tone]"));
-        }
+        const regions = Array.from(document.querySelectorAll<HTMLElement>("[data-nav-tone]"));
         const current = regions.find((section) => { const box = section.getBoundingClientRect(); return box.top <= 60 && box.bottom > 60; });
         setTone(current?.dataset.navTone || "dark");
       });
     };
 
     update();
+    const syncTimer = setTimeout(update, 120);
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("wheel", onWheel, { passive: true });
     window.addEventListener("touchstart", onTouchStart, { passive: true });
     window.addEventListener("touchend", onTouchEnd, { passive: true });
     return () => {
       cancelAnimationFrame(frame);
+      clearTimeout(syncTimer);
       if (resetTimer) clearTimeout(resetTimer);
       window.removeEventListener("scroll", update);
       window.removeEventListener("wheel", onWheel);

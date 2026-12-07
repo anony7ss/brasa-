@@ -37,6 +37,7 @@ export const navigation = [
   { href: "/cardapio", label: "Cardápio" },
   { href: "/ingredientes", label: "Por dentro" },
   { href: "/sobre", label: "Nosso jeito" },
+  { href: "/unidades", label: "Unidades" },
   { href: "/contato", label: "Chega mais" },
   { href: "/bio", label: "Bio" },
 ];
