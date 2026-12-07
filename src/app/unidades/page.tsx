@@ -14,7 +14,6 @@ export default function UnidadesPage() {
     <>
       <section className="units-hero" data-nav-tone="light" data-theme-color="#e73525">
         <div className="units-hero-inner">
-          <span className="eyebrow">NOSSAS CASAS · CURITIBA E REGIÃO</span>
           <h1 data-split>Três endereços.<br /><em>Mesma brasa.</em></h1>
           <p>Escolha a unidade mais perto para retirar no balcão, comer no salão ou pedir delivery quentinho.</p>
           <TransitionLink href="/cardapio" className="button button-yellow">Ver cardápio completo <ArrowIcon /></TransitionLink>

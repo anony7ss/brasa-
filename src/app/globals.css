@@ -68,6 +68,7 @@ h1 em, h2 em { font-style: normal; color: var(--color-red); }
 p { text-wrap: pretty; }
 main { outline: none; background: var(--color-cream); overflow-x: clip; }
 main > section, main > .pin-spacer { position: relative; width: 100% !important; max-width: 100% !important; }
+main > section + section, main > section + div, main > div + section { position: relative; z-index: 6; margin-top: -2px; }
 main > .pin-spacer > .ingredient-story { width: 100% !important; max-width: 100% !important; }
 :focus-visible { outline: 3px solid currentColor; outline-offset: 5px; }
 input:focus, input:focus-visible, textarea:focus, textarea:focus-visible, select:focus, select:focus-visible { outline: none; border-color: var(--color-red); }
