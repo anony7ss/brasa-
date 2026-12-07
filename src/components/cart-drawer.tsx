@@ -49,7 +49,7 @@ export function CartDrawer() {
           <span>SEU CARRINHO {cart.count}</span>
           <strong>TOTAL: {money(cart.total)}</strong>
         </div>
-        <h2>{cart.items.length ? "SEU PEDIDO ESTÁ PRONTO PRA CHAPA." : "BATEU A FOME? ADICIONE ITENS PARA COMEÇAR."}</h2>
+        <h2>{cart.items.length ? "SEU PEDIDO ESTÁ PRONTO PRA BRASA." : "BATEU A FOME? ADICIONE ITENS PARA COMEÇAR."}</h2>
       </div>
       {!cart.items.length ? (
         <>

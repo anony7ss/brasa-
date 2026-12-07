@@ -6,7 +6,7 @@ import QRCode from "qrcode";
 import { brand } from "@/config/brand";
 import { TransitionLink } from "@/providers/transition-provider";
 import { Dialog } from "./dialog";
-import { ArrowIcon } from "./icons";
+import { ArrowIcon, FlameIcon } from "./icons";
 import { OrganicDivider } from "./sections";
 
 export function BioView() {
@@ -58,28 +58,22 @@ export function BioView() {
         </div>
 
         <div className="bio-profile">
-          <div className="bio-avatar">
-            <Image src="/images/salamanca-logo.webp" alt={`${brand.name} Smash Burgers`} width={120} height={110} loading="eager" />
+          <div className="bio-avatar" aria-hidden="true">
+            <FlameIcon />
           </div>
           <h1>{brand.name} Smash Burgers</h1>
           <p>Faça seu pedido ↓</p>
         </div>
 
-        <nav className="bio-links" aria-label="Links das unidades Salamanca">
+        <nav className="bio-links" aria-label={`Links das unidades ${brand.name}`}>
           {brand.units.map((unit) => (
-            <a
-              key={unit.id}
-              href={unit.ifoodUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bio-link-card"
-            >
+            <TransitionLink key={unit.id} href={unit.href} className="bio-link-card">
               <div>
                 <strong>{unit.name}</strong>
                 <span>{unit.sub}</span>
               </div>
               <ArrowIcon />
-            </a>
+            </TransitionLink>
           ))}
           <TransitionLink href="/cardapio" className="bio-link-card is-accent">
             <div>
@@ -140,9 +134,9 @@ export function BioView() {
         <h2>Compartilhar</h2>
         <p>Aponte a câmera para o QR Code ou copie o link.</p>
         <div className="bio-qr-wrap">
-          {qrDataUrl && <Image src={qrDataUrl} alt="QR Code para a página de links da Salamanca" width={200} height={200} unoptimized />}
+          {qrDataUrl && <Image src={qrDataUrl} alt={`QR Code para a página de links da ${brand.name}`} width={200} height={200} unoptimized />}
           <span className="bio-qr-logo" aria-hidden="true">
-            <Image src="/images/salamanca-logo.webp" alt="" width={42} height={42} loading="eager" />
+            <FlameIcon />
           </span>
         </div>
         <div className="bio-share-actions">

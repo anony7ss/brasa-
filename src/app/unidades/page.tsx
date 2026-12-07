@@ -6,7 +6,7 @@ import { FinalCTA, OrganicDivider } from "@/components/sections";
 
 export const metadata: Metadata = {
   title: "Unidades",
-  description: `Encontre a unidade ${brand.name} mais perto de você: Pinhais, Batel e Ca'dore.`,
+  description: `Encontre a unidade ${brand.name} mais perto de você: Centro Histórico, Moinhos de Vento e Cidade Baixa.`,
 };
 
 export default function UnidadesPage() {
@@ -40,11 +40,11 @@ export default function UnidadesPage() {
                 </div>
               </dl>
               <div className="unit-actions">
-                <a href={unit.ifoodUrl} target="_blank" rel="noopener noreferrer" className="button button-dark">
-                  Pedir no iFood <ArrowIcon />
-                </a>
-                <TransitionLink href="/cardapio" className="text-link">
-                  Ver cardápio do site <ArrowIcon />
+                <TransitionLink href={unit.href} className="button button-dark">
+                  Pedir nesta unidade <ArrowIcon />
+                </TransitionLink>
+                <TransitionLink href="/contato" className="text-link">
+                  Falar com a equipe <ArrowIcon />
                 </TransitionLink>
               </div>
             </article>
