@@ -640,7 +640,7 @@ input[type="radio"], input[type="checkbox"] { accent-color: var(--color-wine); w
 .bio-pill-action svg { width: 15px; height: 15px; flex-shrink: 0; }
 .bio-profile { text-align: center; margin-bottom: 28px; }
 .bio-avatar { width: 118px; margin: 0 auto 14px; display: grid; place-items: center; }
-.bio-avatar img { width: 100%; height: auto; filter: drop-shadow(0 10px 20px #471c2448); }
+.bio-avatar img { width: 100%; height: auto; }
 .bio-profile h1 { font-family: var(--font-display); font-size: clamp(26px, 3.6vw, 38px); line-height: 1.05; letter-spacing: -.04em; color: var(--color-cream); }
 .bio-profile p { margin-top: 8px; font-size: 14px; font-weight: 700; color: var(--color-yellow); letter-spacing: .04em; }
 .bio-links { display: flex; flex-direction: column; gap: 14px; }
