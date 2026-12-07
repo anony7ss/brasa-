@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { brand } from "@/config/brand";
 import { TransitionLink } from "@/providers/transition-provider";
-import { ArrowIcon, FlameIcon, StarIcon } from "@/components/icons";
+import { ArrowIcon, StarIcon } from "@/components/icons";
+import { StickerInteraction } from "@/components/motion-system";
 import { FinalCTA, OrganicDivider } from "@/components/sections";
 
 export const metadata: Metadata = {
@@ -18,27 +20,21 @@ export default function UnidadesPage() {
           <p>Escolha a unidade mais perto para retirar no balcão, comer no salão ou pedir delivery quentinho.</p>
           <TransitionLink href="/cardapio" className="button button-yellow">Ver cardápio completo <ArrowIcon /></TransitionLink>
         </div>
-        <div className="units-hero-visual">
-          <div className="units-hero-panel">
-            <div className="units-panel-head">
-              <span className="units-panel-badge"><FlameIcon /> PORTO ALEGRE · RS</span>
-              <span className="units-panel-hours">18h – 00h</span>
-            </div>
-            <ul className="units-panel-list">
-              {brand.units.map((unit, index) => (
-                <li key={unit.id}>
-                  <a href={`#unit-${unit.id}`} className="units-panel-item">
-                    <span className="units-panel-index">0{index + 1}</span>
-                    <div>
-                      <strong>{unit.title}</strong>
-                      <small>{unit.region} · {unit.services}</small>
-                    </div>
-                    <ArrowIcon />
-                  </a>
-                </li>
-              ))}
-            </ul>
+        <div className="units-hero-visual" data-parallax>
+          <div className="units-hero-frame">
+            <Image
+              src="/images/burger-table.webp"
+              alt="Mesa com hambúrgueres artesanais, batatas e bebidas na brasa"
+              width={1000}
+              height={750}
+              sizes="(max-width: 767px) 92vw, 44vw"
+              priority
+            />
           </div>
+          <StickerInteraction className="units-hero-seal">
+            <span className="seal-kicker">PORTO ALEGRE</span>
+            <b className="seal-main">18H – 00H</b>
+          </StickerInteraction>
           <StarIcon className="units-hero-star" />
         </div>
         <OrganicDivider />
