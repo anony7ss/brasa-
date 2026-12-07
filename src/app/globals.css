@@ -96,8 +96,8 @@ input:focus, input:focus-visible, textarea:focus, textarea:focus-visible, select
 .navbar-menu-open nav { opacity: 0; pointer-events: none; }
 .navbar-light { color: var(--color-cream); }
 .navbar-dark { color: var(--color-wine); }
-.brand-mark { font-family: var(--font-display), sans-serif; font-size: clamp(27px, 3.2vw, 48px); letter-spacing: -.065em; display: inline-flex; align-items: center; gap: 6px; line-height: 1; }
-.brand-mark svg { width: 19px; height: 27px; margin: 0 0 8px 0; }
+.brand-mark { font-family: var(--font-display), sans-serif; font-size: clamp(32px, 3.5vw, 52px); letter-spacing: -.065em; display: inline-flex; align-items: center; gap: 6px; line-height: 1; }
+.brand-mark svg { width: 21px; height: 30px; margin: 0 0 8px 0; }
 .nav-note { font-size: 9px; letter-spacing: .2em; font-weight: 700; margin-right: auto; padding-top: 8px; }
 .navbar nav { display: flex; gap: 10px; align-items: center; }
 .nav-pill { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; padding: 10px 20px; border-radius: 999px; font-family: var(--font-display); font-size: 13px; letter-spacing: -.02em; line-height: 1; transition: transform .25s var(--ease-out), background .25s, border-color .25s; }
@@ -755,8 +755,8 @@ input[type="radio"], input[type="checkbox"] { accent-color: var(--color-wine); w
 @media (max-width: 767px) {
   :root { --page-gutter: 24px; --section-space: 80px; }
   .navbar { padding-top: calc(20px + env(safe-area-inset-top, 0px)); padding-bottom: 20px; padding-inline: 18px; gap: 10px; }
-  .brand-mark { font-size: clamp(20px, 5.6vw, 25px); gap: 4px; }
-  .brand-mark svg { width: 11px; height: 18px; }
+  .brand-mark { font-size: 30px; }
+  .brand-mark svg { width: 12px; height: 20px; }
   .navbar nav { gap: 6px; }
   .nav-pill { min-height: 38px; padding: 8px 12px; font-size: 10.5px; }
   .menu-toggle { gap: 8px; }
