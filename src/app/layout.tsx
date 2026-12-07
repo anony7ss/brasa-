@@ -17,7 +17,7 @@ const sans = Bricolage_Grotesque({ subsets: ["latin"], weight: ["500", "600", "7
 const fallbackSiteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000";
 export const metadata: Metadata = {
   metadataBase: new URL(brand.siteUrl ?? fallbackSiteUrl),
-  title: { default: `${brand.name} Smash Burgers`, template: `%s · ${brand.name}` },
+  title: { default: `Home | ${brand.name}`, template: `%s | ${brand.name}` },
   description: brand.description,
   applicationName: brand.name,
   robots: brand.siteUrl ? { index: true, follow: true } : { index: false, follow: false },
