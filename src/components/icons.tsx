@@ -7,7 +7,7 @@ export function CloseIcon(props: Props) { return <svg viewBox="0 0 24 24" fill="
 export function PlusIcon(props: Props) { return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true" {...props}><path d="M5 12h14M12 5v14"/></svg>; }
 export function FlameIcon({ className = "", ...props }: Props) { return <svg viewBox="0 0 64 80" fill="none" aria-hidden="true" {...props} className={`flame-icon ${className}`.trim()}><path className="flame-outer" d="M34 3c9 24-12 24-4 39 7-3 10-9 12-17 24 21 18 50-12 51C2 74-6 43 18 23c-2 14 4 17 7 13C20 22 30 17 34 3Z" fill="currentColor"/><path className="flame-core" d="M29 48c-13 13-8 22 1 23 14 0 17-11 7-21 0 9-7 13-8-2Z" fill="var(--color-yellow)"/></svg>; }
 export function SmileIcon(props: Props) { return <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" aria-hidden="true" {...props}><ellipse cx="50" cy="50" rx="45" ry="43"/><path d="M28 58c6 24 36 23 46-2"/><path d="m34 30-2 12m33-14-2 12"/></svg>; }
-export function StarIcon(props: Props) { return <svg viewBox="0 0 80 80" fill="currentColor" aria-hidden="true" {...props}><path d="m40 0 9 24 24-13-13 25 20 4-24 11 14 24-25-14-5 19-10-23L7 71l14-24L0 40l24-10L10 8l23 13Z"/></svg>; }
+export function StarIcon(props: Props) { return <svg viewBox="0 0 80 80" fill="currentColor" aria-hidden="true" data-scroll-star {...props}><path d="m40 0 9 24 24-13-13 25 20 4-24 11 14 24-25-14-5 19-10-23L7 71l14-24L0 40l24-10L10 8l23 13Z"/></svg>; }
 
 export function IngredientDrawing({ kind, ...props }: Props & { kind: string }) {
   return <svg viewBox="0 0 340 130" fill="none" aria-hidden="true" {...props}>

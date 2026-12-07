@@ -61,6 +61,27 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
           document.querySelectorAll<HTMLElement>("[data-parallax]").forEach((el) => {
             gsap.fromTo(el, { y: 22, rotation: -3, force3D: true }, { y: -25, rotation: 3, force3D: true, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: 0.5 } });
           });
+          const scrollStars = Array.from(document.querySelectorAll<HTMLElement>("[data-scroll-star]"));
+          if (scrollStars.length) {
+            const starTrackers = scrollStars.map((el) => {
+              const base = Number(gsap.getProperty(el, "rotation")) || 0;
+              gsap.set(el, { transformOrigin: "50% 50%", force3D: true });
+              return {
+                base,
+                setRotation: gsap.quickTo(el, "rotation", { duration: 0.25, ease: "power2.out" }),
+              };
+            });
+            ScrollTrigger.create({
+              start: 0,
+              end: "max",
+              onUpdate: (self) => {
+                const delta = self.scroll() * 0.28;
+                for (const tracker of starTrackers) {
+                  tracker.setRotation(tracker.base + delta);
+                }
+              },
+            });
+          }
           const heroBurger = document.querySelector<HTMLElement>(".hero-burger");
           if (heroBurger && window.matchMedia("(min-width: 1024px)").matches) {
             const playBurgerEntry = () => {
