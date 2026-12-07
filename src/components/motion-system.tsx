@@ -61,6 +61,23 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
           document.querySelectorAll<HTMLElement>("[data-parallax]").forEach((el) => {
             gsap.fromTo(el, { y: 22, rotation: -3, force3D: true }, { y: -25, rotation: 3, force3D: true, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: 0.5 } });
           });
+          const heroBurger = document.querySelector<HTMLElement>(".hero-burger");
+          if (heroBurger) {
+            const playBurgerEntry = () => {
+              if (disposed) return;
+              gsap.fromTo(
+                heroBurger,
+                { y: 95, scale: 0.88, opacity: 0, force3D: true },
+                { y: 0, scale: 1, opacity: 1, duration: 0.85, delay: 0.45, ease: "back.out(1.25)", force3D: true },
+              );
+            };
+            if (document.documentElement.dataset.preloader === "done") {
+              playBurgerEntry();
+            } else {
+              gsap.set(heroBurger, { y: 95, scale: 0.88, opacity: 0 });
+              window.addEventListener("brasa:preloader-done", playBurgerEntry, { once: true });
+            }
+          }
         });
       });
       ScrollTrigger.refresh();

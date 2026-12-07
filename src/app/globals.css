@@ -112,12 +112,12 @@ input:focus, input:focus-visible, textarea:focus, textarea:focus-visible, select
 .menu-lines i { height: 2px; width: 100%; background: currentColor; transition: transform .3s; }
 .menu-toggle:hover .menu-lines i:first-child { transform: translateX(3px); }
 .menu-toggle:hover .menu-lines i:last-child { transform: translateX(-3px); }
-.hero { min-height: 620px; height: 100svh; max-height: 980px; background: var(--color-red); color: var(--color-yellow); padding: clamp(114px, 14vh, 152px) var(--page-gutter) 0; isolation: isolate; overflow: clip; }
+.hero { min-height: 660px; height: calc(100svh + 56px); max-height: 1040px; background: var(--color-red); color: var(--color-yellow); padding: clamp(104px, 12.5vh, 140px) var(--page-gutter) 0; isolation: isolate; overflow: clip; }
 .hero-kicker { display: flex; justify-content: space-between; color: var(--color-cream); font-size: 9px; letter-spacing: .16em; font-weight: 600; margin-bottom: clamp(14px, 2vh, 22px); }
 .hero-title { font-size: clamp(84px, 13.4vw, 210px); text-align: center; line-height: .86; letter-spacing: -.075em; }
 .hero-title > span { display: block; }
 .hero-title > span:last-child { margin-top: 16px; }
-.hero-product { position: absolute; z-index: 2; width: clamp(430px, 45vw, 760px); top: clamp(27%, 30vh, 33%); left: 50%; margin-left: calc(clamp(430px, 45vw, 760px) / -2); pointer-events: none; will-change: transform; transform: translateZ(0); }
+.hero-product { position: absolute; z-index: 2; width: clamp(380px, 39vw, 660px); top: clamp(36%, 40vh, 44%); left: 50%; margin-left: calc(clamp(380px, 39vw, 660px) / -2); pointer-events: none; will-change: transform; transform: translateZ(0); }
 .hero-burger { width: 100%; filter: drop-shadow(0 27px 23px #5c151832); transform: rotate(-9deg); }
 .hero-seal { position: absolute; right: clamp(4%, 6vw, 8%); top: 58%; width: 158px; height: 158px; color: var(--color-wine); background: var(--color-yellow); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-align: center; z-index: 3; transform: rotate(12deg); clip-path: polygon(50% 0,57% 7%,66% 3%,71% 12%,81% 10%,83% 20%,93% 23%,92% 33%,100% 40%,94% 49%,100% 59%,91% 66%,92% 77%,81% 79%,77% 90%,67% 89%,60% 98%,50% 93%,41% 100%,33% 91%,22% 93%,19% 82%,8% 78%,10% 67%,0 59%,6% 50%,0 40%,9% 33%,7% 23%,18% 20%,22% 9%,33% 11%,40% 2%); line-height: 1; padding: 14px; }
 .seal-kicker { font-size: 10px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
@@ -127,7 +127,7 @@ input:focus, input:focus-visible, textarea:focus, textarea:focus-visible, select
 .hero-scribble svg { width: 84px; stroke: currentColor; stroke-width: 2.3; fill: none; margin-left: 16px; }
 .hero-scribble span { display: block; font-size: 19px; font-weight: 600; line-height: 1.05; }
 .hero-star { position: absolute; right: calc(clamp(4%, 6vw, 8%) - 14px); top: calc(58% + 124px); width: 34px; transform: rotate(14deg); z-index: 4; pointer-events: none; }
-.hero-bottom { position: absolute; bottom: clamp(56px, 7.2vh, 78px); left: var(--page-gutter); right: var(--page-gutter); display: flex; align-items: flex-end; justify-content: space-between; z-index: 4; }
+.hero-bottom { position: absolute; bottom: clamp(92px, 11vh, 118px); left: var(--page-gutter); right: var(--page-gutter); display: flex; align-items: flex-end; justify-content: space-between; z-index: 4; }
 .hero-bottom p { color: var(--color-cream); font-size: 15px; font-weight: 600; line-height: 1.45; margin-bottom: 18px; }
 .hero-scroll { font-size: 9px; font-weight: 600; letter-spacing: .12em; display: flex; gap: 18px; align-items: center; padding-bottom: 15px; }
 .hero-scroll > span { font-size: 22px; }
