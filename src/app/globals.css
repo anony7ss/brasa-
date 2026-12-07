@@ -136,7 +136,7 @@ input:focus, input:focus-visible, textarea:focus, textarea:focus-visible, select
 .hero-bottom-note p { margin: 0; font-size: 12px; }
 .organic-divider { position: absolute; bottom: -2px; left: -1px; width: calc(100% + 2px); height: 56px; color: var(--color-cream); z-index: 5; pointer-events: none; }
 .flavor-strip { position: relative; z-index: 6; margin-top: -1px; padding: 21px 0; overflow: hidden; border-bottom: 1px solid #471c2430; background: var(--color-cream); contain: layout paint; }
-.flavor-strip > div { display: flex; gap: 36px; width: max-content; animation: flavor-marquee 22s linear infinite; will-change: transform; }
+.flavor-strip > div { display: flex; gap: 36px; width: max-content; animation: flavor-marquee 38s linear infinite; will-change: transform; }
 @keyframes flavor-marquee { from { transform: translateX(0); } to { transform: translateX(calc(-50% - 18px)); } }
 .flavor-strip span { display: flex; align-items: center; gap: 36px; font-family: var(--font-display); font-size: clamp(17px, 2.2vw, 30px); letter-spacing: -.04em; }
 .flavor-strip svg { width: 27px; color: var(--color-red); }
