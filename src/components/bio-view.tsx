@@ -5,7 +5,6 @@ import Image from "next/image";
 import { brand } from "@/config/brand";
 import { TransitionLink } from "@/providers/transition-provider";
 import { ArrowIcon } from "./icons";
-import { OrganicDivider } from "./sections";
 
 export function BioView() {
   const [shared, setShared] = useState(false);
@@ -114,7 +113,6 @@ export function BioView() {
           )}
         </div>
       </div>
-      <OrganicDivider className="bio-divider" />
     </section>
   );
 }

@@ -18,6 +18,7 @@ export function AdaptiveNavbar() {
   const pathname = usePathname();
   const root = useRef<HTMLDivElement>(null);
   useEffect(() => {
+    if (pathname === "/bio") return;
     let frame = 0;
     let lastY = window.scrollY;
     let upGestures = 0;
@@ -109,6 +110,7 @@ export function AdaptiveNavbar() {
     };
   }, [pathname]);
   useGSAP(() => { if (open && enabled) gsap.from(".menu-card", { y: -18, opacity: 0, scale: 0.96, duration: 0.35, ease: "power3.out" }); }, { scope: root, dependencies: [open, enabled], revertOnUpdate: true });
+  if (pathname === "/bio") return null;
   return <div ref={root}>
     <header className={`navbar navbar-${tone}${hidden && !open ? " navbar-hidden" : ""}${open ? " navbar-menu-open" : ""}`}>
       <TransitionLink href="/" className="brand-mark" aria-label={`${brand.name} — início`}>{brand.name}<FlameIcon /></TransitionLink>
