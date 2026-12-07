@@ -163,7 +163,7 @@ export function AnimatedPreloader() {
           <IngredientDrawing key={kind} kind={kind} className="loader-layer" />
         ))}
       </div>
-      <span className="loader-label">{ready ? "BRASA PRONTA!" : "ACENDENDO A BRASA..."}</span>
+      <span className="loader-label">{ready ? "SALAMANCA PRONTA!" : "ACENDENDO A CHAPA..."}</span>
       <div className="loader-progress" ref={bar} />
     </div>
   );

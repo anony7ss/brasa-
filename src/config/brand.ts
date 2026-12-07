@@ -21,7 +21,7 @@ const formattedHours = rawHours
   : undefined;
 
 export const brand = {
-  name: process.env.NEXT_PUBLIC_BRAND_NAME?.trim() || "BRASA",
+  name: process.env.NEXT_PUBLIC_BRAND_NAME?.trim() || "Salamanca",
   description: "Um encontro entre pão, brasa e vontade de dar mais uma mordida. Explore nossos burgers e monte seu pedido.",
   siteUrl: site.success ? site.data : undefined,
   whatsapp: phone.success ? phone.data : undefined,

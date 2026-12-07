@@ -21,8 +21,8 @@ type CouponDef = {
 };
 
 const COUPONS: Record<string, CouponDef> = {
-  BRASA10: {
-    code: "BRASA10",
+  SALAMANCA10: {
+    code: "SALAMANCA10",
     label: "10% OFF no pedido",
     calc: (subtotal) => Math.round(subtotal * 0.1),
   },
@@ -57,7 +57,7 @@ function generateOrderCode() {
 
 function buildPixPayload(code: string, totalCents: number) {
   const value = (totalCents / 100).toFixed(2);
-  return `00020126580014BR.GOV.BCB.PIX0136brasa-burger-pix-${code}520400005303986540${value.length}${value}5802BR5912BRASA BURGER6012PORTO ALEGRE62070503${code}6304A1B2`;
+  return `00020126580014BR.GOV.BCB.PIX0136salamanca-pix-${code}520400005303986540${value.length}${value}5802BR5916SALAMANCA BURGER6012PORTO ALEGRE62070503${code}6304A1B2`;
 }
 
 function FakePixQr({ seed }: { seed: string }) {
@@ -265,7 +265,7 @@ export function CheckoutView() {
     const nextBalance = Math.max(0, cashbackBalance - orderPricing.cashbackUsed + orderPricing.cashbackEarned);
 
     setTimeout(() => {
-      setSendingStage("Acendendo a brasa e gerando comanda...");
+      setSendingStage("Acendendo a chapa e gerando comanda...");
     }, 650);
 
     setTimeout(() => {
@@ -422,7 +422,7 @@ export function CheckoutView() {
               {confirmed.details.method === "entrega" ? "Entrega · ~30–40 min" : "Retirada · ~15–20 min"}
             </span>
           </div>
-          <h2>Pedido na <em>brasa,</em> {confirmed.details.name}.</h2>
+          <h2>Pedido confirmado, <em>{confirmed.details.name}.</em></h2>
 
           <div className="receipt-card">
             <div className="receipt-section">
@@ -650,7 +650,7 @@ export function CheckoutView() {
                     type="text"
                     value={couponInput}
                     maxLength={24}
-                    placeholder="Digite seu cupom (ex: BRASA10)"
+                    placeholder="Digite seu cupom (ex: SALAMANCA10)"
                     onChange={(e) => setCouponInput(e.target.value.toUpperCase())}
                   />
                   {appliedCoupon ? (
@@ -668,7 +668,7 @@ export function CheckoutView() {
 
               <div className="cashback-box">
                 <div>
-                  <b>Cashback BRASA · Saldo: {money(cashbackBalance)}</b>
+                  <b>Cashback Salamanca · Saldo: {money(cashbackBalance)}</b>
                   <small>Você também ganha +{money(cashbackEarned)} (5%) ao concluir este pedido.</small>
                 </div>
                 <label className="cashback-toggle">
