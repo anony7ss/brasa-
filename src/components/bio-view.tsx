@@ -22,6 +22,7 @@ export function BioView() {
     QRCode.toDataURL(url, {
       width: 320,
       margin: 1,
+      errorCorrectionLevel: "H",
       color: { dark: "#471c24", light: "#ffffff" },
     })
       .then((data) => setQrDataUrl(data))
@@ -136,11 +137,13 @@ export function BioView() {
       </div>
 
       <Dialog open={shareOpen} onClose={() => setShareOpen(false)} title="Compartilhar bio" className="bio-share-dialog">
-        <span className="eyebrow bio-share-eyebrow">{brand.name} · BIO</span>
         <h2>Compartilhar</h2>
         <p>Aponte a câmera para o QR Code ou copie o link.</p>
         <div className="bio-qr-wrap">
           {qrDataUrl && <Image src={qrDataUrl} alt="QR Code para a página de links da Salamanca" width={200} height={200} unoptimized />}
+          <span className="bio-qr-logo" aria-hidden="true">
+            <Image src="/images/salamanca-logo.webp" alt="" width={42} height={42} loading="eager" />
+          </span>
         </div>
         <div className="bio-share-actions">
           <button type="button" className="button button-red" onClick={copyLink}>
