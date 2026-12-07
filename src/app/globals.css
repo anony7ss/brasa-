@@ -659,6 +659,15 @@ input[type="radio"], input[type="checkbox"] { accent-color: var(--color-wine); w
 .bio-social-btn:hover { transform: translateY(-3px); background: var(--color-yellow); color: var(--color-wine); border-color: var(--color-cream); }
 .bio-social-btn svg { width: 21px; height: 21px; }
 .bio-divider { color: var(--color-wine); }
+.bio-share-dialog { width: min(390px, calc(100vw - 32px)); margin: auto; border-radius: 26px; background: #fffaf0; color: var(--color-wine); box-shadow: 0 24px 60px #1a09064d; }
+.bio-share-dialog .dialog-body { padding: 28px 24px 24px; text-align: center; }
+.bio-share-dialog .dialog-close { right: 14px; top: 14px; width: 40px; height: 40px; background: var(--color-yellow); color: var(--color-wine); border: 1.5px solid #471c2425; }
+.bio-share-dialog h2 { font-size: 26px; color: var(--color-wine); margin-bottom: 6px; }
+.bio-share-dialog p { font-size: 13px; opacity: .82; margin-bottom: 18px; }
+.bio-qr-wrap { width: 200px; height: 200px; margin: 0 auto 18px; padding: 12px; background: #fff; border-radius: 18px; border: 2px solid #471c2420; box-shadow: 0 10px 24px #471c2412; }
+.bio-qr-wrap svg { width: 100%; height: 100%; display: block; }
+.bio-share-actions { display: flex; flex-direction: column; gap: 10px; }
+.bio-share-actions .button { width: 100%; }
 .units-hero { position: relative; background: var(--color-red); color: var(--color-cream); padding: clamp(135px, 16vh, 175px) var(--page-gutter) clamp(88px, 10vw, 120px); overflow: clip; }
 .units-hero-inner { max-width: 720px; position: relative; z-index: 2; }
 .units-hero .eyebrow { color: var(--color-yellow); margin-bottom: 14px; }

@@ -75,6 +75,5 @@ export const navigation = [
   { href: "/sobre", label: "Nosso jeito" },
   { href: "/unidades", label: "Unidades" },
   { href: "/contato", label: "Chega mais" },
-  { href: "/bio", label: "Bio" },
 ];
 export const motionTokens = { quick: 0.2, reveal: 0.75, route: 0.55, ease: "power3.out", stagger: 0.035 };

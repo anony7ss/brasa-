@@ -37,6 +37,7 @@ export function CartDrawer() {
       window.removeEventListener("resize", updateTone);
     };
   }, [pathname]);
+  if (pathname === "/bio") return null;
   return <>
     <button className={`floating-cart floating-cart-${tone}`} onClick={() => cart.setOpen(!cart.open)} aria-label={`Abrir carrinho, ${cart.count} itens, ${money(cart.total)}`}>
       <CartIcon/>

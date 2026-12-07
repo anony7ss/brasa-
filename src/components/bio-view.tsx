@@ -1,26 +1,40 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
+import QRCode from "qrcode";
 import { brand } from "@/config/brand";
 import { TransitionLink } from "@/providers/transition-provider";
+import { Dialog } from "./dialog";
 import { ArrowIcon } from "./icons";
 
 export function BioView() {
-  const [shared, setShared] = useState(false);
+  const [shareOpen, setShareOpen] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const [qrDataUrl, setQrDataUrl] = useState("");
+  const [shareUrl, setShareUrl] = useState("");
 
-  const shareBio = async () => {
-    const url = typeof window !== "undefined" ? window.location.href : "";
+  useEffect(() => {
+    if (!shareOpen) return;
+    const url = window.location.href;
+    queueMicrotask(() => setShareUrl(url));
+    QRCode.toDataURL(url, {
+      width: 320,
+      margin: 1,
+      color: { dark: "#471c24", light: "#ffffff" },
+    })
+      .then((data) => setQrDataUrl(data))
+      .catch(() => {});
+  }, [shareOpen]);
+
+  const copyLink = async () => {
+    const url = shareUrl || (typeof window !== "undefined" ? window.location.href : "");
     try {
-      if (navigator.share) {
-        await navigator.share({ title: `${brand.name} Smash Burgers — Links`, url });
-        return;
-      }
       await navigator.clipboard.writeText(url);
-      setShared(true);
-      setTimeout(() => setShared(false), 2200);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2200);
     } catch {
-      /* Ignore cancelled share/clipboard */
+      /* Ignore clipboard unavailability */
     }
   };
 
@@ -31,13 +45,13 @@ export function BioView() {
           <TransitionLink href="/unidades" className="bio-pill-action is-primary">
             Ver unidades <ArrowIcon />
           </TransitionLink>
-          <button type="button" className="bio-pill-action" onClick={shareBio} aria-label="Compartilhar links">
+          <button type="button" className="bio-pill-action" onClick={() => setShareOpen(true)} aria-label="Compartilhar links">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7" />
               <polyline points="16 6 12 2 8 6" />
               <line x1="12" y1="2" x2="12" y2="15" />
             </svg>
-            {shared ? "Copiado!" : "Compartilhar"}
+            Compartilhar
           </button>
         </div>
 
@@ -119,6 +133,19 @@ export function BioView() {
           )}
         </div>
       </div>
+
+      <Dialog open={shareOpen} onClose={() => setShareOpen(false)} title="Compartilhar bio" className="bio-share-dialog">
+        <h2>Compartilhar <em>links</em></h2>
+        <p>Aponte a câmera para o QR Code ou copie o link.</p>
+        <div className="bio-qr-wrap">
+          {qrDataUrl && <Image src={qrDataUrl} alt="QR Code para a página de links da Salamanca" width={200} height={200} unoptimized />}
+        </div>
+        <div className="bio-share-actions">
+          <button type="button" className="button button-red" onClick={copyLink}>
+            {copied ? "Link copiado!" : "Copiar link"} <ArrowIcon />
+          </button>
+        </div>
+      </Dialog>
     </section>
   );
 }
