@@ -7,6 +7,7 @@ import { brand } from "@/config/brand";
 import { TransitionLink } from "@/providers/transition-provider";
 import { Dialog } from "./dialog";
 import { ArrowIcon } from "./icons";
+import { OrganicDivider } from "./sections";
 
 export function BioView() {
   const [shareOpen, setShareOpen] = useState(false);
@@ -135,7 +136,8 @@ export function BioView() {
       </div>
 
       <Dialog open={shareOpen} onClose={() => setShareOpen(false)} title="Compartilhar bio" className="bio-share-dialog">
-        <h2>Compartilhar <em>links</em></h2>
+        <span className="eyebrow bio-share-eyebrow">{brand.name} · BIO</span>
+        <h2>Compartilhar</h2>
         <p>Aponte a câmera para o QR Code ou copie o link.</p>
         <div className="bio-qr-wrap">
           {qrDataUrl && <Image src={qrDataUrl} alt="QR Code para a página de links da Salamanca" width={200} height={200} unoptimized />}
@@ -146,6 +148,7 @@ export function BioView() {
           </button>
         </div>
       </Dialog>
+      <OrganicDivider className="bio-divider" />
     </section>
   );
 }
