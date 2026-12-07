@@ -62,7 +62,7 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
             gsap.fromTo(el, { y: 22, rotation: -3, force3D: true }, { y: -25, rotation: 3, force3D: true, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: 0.5 } });
           });
           const heroBurger = document.querySelector<HTMLElement>(".hero-burger");
-          if (heroBurger) {
+          if (heroBurger && window.matchMedia("(min-width: 1024px)").matches) {
             const playBurgerEntry = () => {
               if (disposed) return;
               gsap.fromTo(
