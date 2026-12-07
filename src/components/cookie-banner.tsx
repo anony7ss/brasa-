@@ -1,14 +1,18 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { TransitionLink } from "@/providers/transition-provider";
 
 const CONSENT_KEY = "brasa:cookies-consent";
 
 export function CookieBanner() {
+  const pathname = usePathname();
+  const isBio = pathname === "/bio";
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
+    if (isBio) return;
     try {
       if (localStorage.getItem(CONSENT_KEY)) return;
     } catch {
@@ -33,7 +37,7 @@ export function CookieBanner() {
       window.removeEventListener("brasa:preloader-done", onDone);
       if (timer) clearTimeout(timer);
     };
-  }, []);
+  }, [isBio]);
 
   const choose = (value: "accepted" | "essential") => {
     try {
@@ -44,7 +48,7 @@ export function CookieBanner() {
     setVisible(false);
   };
 
-  if (!visible) return null;
+  if (isBio || !visible) return null;
 
   return (
     <aside className="cookie-banner" role="dialog" aria-label="Preferências de cookies">
