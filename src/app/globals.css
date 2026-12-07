@@ -751,7 +751,7 @@ input[type="radio"], input[type="checkbox"] { accent-color: var(--color-wine); w
   .nav-pill { min-height: 38px; padding: 8px 12px; font-size: 10.5px; }
   .menu-toggle { gap: 8px; }
   .menu-lines { width: 15px; }
-  .hero { min-height: 0; height: auto; display: flex; flex-direction: column; padding: 104px var(--page-gutter) 54px; }
+  .hero { min-height: 100svh; height: auto; display: flex; flex-direction: column; padding: 104px var(--page-gutter) 78px; }
   .hero-kicker { justify-content: center; margin-bottom: 18px; font-size: 8px; }
   .hero-kicker > span:last-child { display: none; }
   .hero-title { font-size: 15.8vw; line-height: .96; letter-spacing: -.085em; }
@@ -912,7 +912,8 @@ input[type="radio"], input[type="checkbox"] { accent-color: var(--color-wine); w
   .legal-hero h1 { font-size: clamp(38px, 10.5vw, 60px); }
   .legal-grid { grid-template-columns: 1fr; gap: 16px; }
   .legal-card { padding: 22px 20px; }
-  .bio-page { min-height: calc(100dvh - 54px); padding: 18px 20px 68px; }
+  .bio-page { min-height: 100svh; padding: 22px 20px calc(36px + env(safe-area-inset-bottom, 0px)); }
+  .bio-divider { display: none; }
   .bio-top-bar { margin-bottom: 16px; }
   .bio-avatar { width: 96px; margin-bottom: 10px; }
   .bio-profile { margin-bottom: 18px; }
