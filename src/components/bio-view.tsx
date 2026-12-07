@@ -7,12 +7,6 @@ import { TransitionLink } from "@/providers/transition-provider";
 import { ArrowIcon } from "./icons";
 import { OrganicDivider } from "./sections";
 
-const bioUnits = [
-  { name: "SALAMANCA PINHAIS", sub: "Pedir agora · Delivery & Retirada", href: "/cardapio" },
-  { name: "SALAMANCA BATEL", sub: "Pedir agora · Delivery & Retirada", href: "/cardapio" },
-  { name: "SALAMANCA CA'DORE", sub: "Pedir agora · Balcão & Delivery", href: "/cardapio" },
-];
-
 export function BioView() {
   const [shared, setShared] = useState(false);
 
@@ -20,7 +14,7 @@ export function BioView() {
     const url = typeof window !== "undefined" ? window.location.href : "";
     try {
       if (navigator.share) {
-        await navigator.share({ title: `${brand.name} — Links`, url });
+        await navigator.share({ title: `${brand.name} Smash Burgers — Links`, url });
         return;
       }
       await navigator.clipboard.writeText(url);
@@ -35,8 +29,8 @@ export function BioView() {
     <section className="bio-page" data-nav-tone="light" data-theme-color="#e73525">
       <div className="bio-shell">
         <div className="bio-top-bar">
-          <TransitionLink href="/cardapio" className="bio-pill-action">
-            Ver cardápio <ArrowIcon />
+          <TransitionLink href="/unidades" className="bio-pill-action">
+            Ver unidades <ArrowIcon />
           </TransitionLink>
           <button type="button" className="bio-pill-action" onClick={shareBio} aria-label="Compartilhar links">
             {shared ? "Link copiado!" : "Compartilhar"}
@@ -52,28 +46,47 @@ export function BioView() {
         </div>
 
         <nav className="bio-links" aria-label="Links das unidades Salamanca">
-          {bioUnits.map((unit) => (
-            <TransitionLink key={unit.name} href={unit.href} className="bio-link-card">
+          {brand.units.map((unit) => (
+            <a
+              key={unit.id}
+              href={unit.ifoodUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="bio-link-card"
+            >
               <div>
                 <strong>{unit.name}</strong>
                 <span>{unit.sub}</span>
               </div>
               <ArrowIcon />
-            </TransitionLink>
+            </a>
           ))}
-          <TransitionLink href="/ingredientes" className="bio-link-card is-accent">
+          <TransitionLink href="/cardapio" className="bio-link-card is-accent">
             <div>
-              <strong>POR DENTRO DA CHAPA</strong>
-              <span>Conheça nossos ingredientes e camadas</span>
+              <strong>CARDÁPIO ONLINE</strong>
+              <span>Monte seu pedido direto no site</span>
             </div>
             <ArrowIcon />
           </TransitionLink>
         </nav>
 
-        <div className="bio-socials" aria-label="Canais de contato">
+        <div className="bio-socials" aria-label="Redes sociais e contato">
+          {brand.facebook && (
+            <a
+              href={brand.facebook}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Facebook"
+              className="bio-social-btn"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 4v2.2H8v3h2.4V21h3.1Z" />
+              </svg>
+            </a>
+          )}
           {brand.instagram && (
             <a
-              href={brand.instagram.startsWith("http") ? brand.instagram : `https://${brand.instagram}`}
+              href={brand.instagram}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Instagram"
@@ -99,12 +112,6 @@ export function BioView() {
               </svg>
             </a>
           )}
-          <TransitionLink href="/contato" aria-label="Contato" className="bio-social-btn">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <rect x="3" y="5" width="18" height="14" rx="2" />
-              <path d="m3 7 9 6 9-6" />
-            </svg>
-          </TransitionLink>
         </div>
       </div>
       <OrganicDivider className="bio-divider" />

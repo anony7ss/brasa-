@@ -9,33 +9,6 @@ export const metadata: Metadata = {
   description: `Encontre a unidade ${brand.name} mais perto de você: Pinhais, Batel e Ca'dore.`,
 };
 
-const units = [
-  {
-    name: "Salamanca Pinhais",
-    region: "Pinhais · PR",
-    hours: "Ter a Dom · 18h às 23h30",
-    services: "Salão · Retirada · Delivery",
-    tone: "yellow",
-    description: "Chapa quente no coração de Pinhais com espaço para reunir a galera e retirada rápida no balcão.",
-  },
-  {
-    name: "Salamanca Batel",
-    region: "Batel · Curitiba",
-    hours: "Seg a Dom · 18h às 23h45",
-    services: "Salão · Retirada · Delivery",
-    tone: "red",
-    description: "Nossa casa no Batel com smash servido na hora, batata crocante e entrega ágil na região.",
-  },
-  {
-    name: "Salamanca Ca'dore",
-    region: "Ca'dore · Curitiba",
-    hours: "Ter a Dom · 18h às 23h",
-    services: "Balcão · Vila Gastronômica · Delivery",
-    tone: "wine",
-    description: "Na vila gastronômica mais movimentada da cidade: peça direto no balcão e aproveite ao ar livre.",
-  },
-] as const;
-
 export default function UnidadesPage() {
   return (
     <>
@@ -52,10 +25,10 @@ export default function UnidadesPage() {
 
       <section className="units-section section-padding" data-nav-tone="dark" data-theme-color="#fff3db">
         <div className="units-grid">
-          {units.map((unit) => (
-            <article key={unit.name} className={`unit-card tone-${unit.tone}`} data-reveal>
+          {brand.units.map((unit) => (
+            <article key={unit.id} className="unit-card" data-reveal>
               <span className="eyebrow">{unit.region}</span>
-              <h2>{unit.name}</h2>
+              <h2>{unit.title}</h2>
               <p>{unit.description}</p>
               <dl className="unit-meta">
                 <div>
@@ -68,11 +41,11 @@ export default function UnidadesPage() {
                 </div>
               </dl>
               <div className="unit-actions">
-                <TransitionLink href="/cardapio" className="button button-dark">
-                  Pedir nesta unidade <ArrowIcon />
-                </TransitionLink>
-                <TransitionLink href="/contato" className="text-link">
-                  Falar com a equipe <ArrowIcon />
+                <a href={unit.ifoodUrl} target="_blank" rel="noopener noreferrer" className="button button-dark">
+                  Pedir no iFood <ArrowIcon />
+                </a>
+                <TransitionLink href="/cardapio" className="text-link">
+                  Ver cardápio do site <ArrowIcon />
                 </TransitionLink>
               </div>
             </article>
