@@ -912,9 +912,14 @@ input[type="radio"], input[type="checkbox"] { accent-color: var(--color-wine); w
   .legal-hero h1 { font-size: clamp(38px, 10.5vw, 60px); }
   .legal-grid { grid-template-columns: 1fr; gap: 16px; }
   .legal-card { padding: 22px 20px; }
-  .bio-page { padding: 24px 20px 76px; }
-  .bio-link-card { padding: 14px 18px; }
+  .bio-page { min-height: calc(100dvh - 54px); padding: 18px 20px 68px; }
+  .bio-top-bar { margin-bottom: 16px; }
+  .bio-avatar { width: 96px; margin-bottom: 10px; }
+  .bio-profile { margin-bottom: 18px; }
+  .bio-links { gap: 11px; }
+  .bio-link-card { padding: 13px 18px; }
   .bio-link-card strong { font-size: 13.5px; }
+  .bio-socials { margin-top: 20px; }
   .units-hero { padding: 125px 24px 76px; }
   .units-hero-star { width: 40px; right: 6%; bottom: 12%; }
   .units-grid { grid-template-columns: 1fr; }
