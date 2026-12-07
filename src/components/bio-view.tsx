@@ -1,9 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { brand } from "@/config/brand";
 import { TransitionLink } from "@/providers/transition-provider";
-import { ArrowIcon, FlameIcon } from "./icons";
+import { ArrowIcon } from "./icons";
 import { OrganicDivider } from "./sections";
 
 const bioUnits = [
@@ -43,8 +44,8 @@ export function BioView() {
         </div>
 
         <div className="bio-profile">
-          <div className="bio-avatar" aria-hidden="true">
-            <FlameIcon />
+          <div className="bio-avatar">
+            <Image src="/images/salamanca-logo.webp" alt={`${brand.name} Smash Burgers`} width={120} height={110} loading="eager" />
           </div>
           <h1>{brand.name} Smash Burgers</h1>
           <p>Faça seu pedido ↓</p>
