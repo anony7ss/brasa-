@@ -175,7 +175,7 @@ input:focus, input:focus-visible, textarea:focus, textarea:focus-visible, select
 .ingredient-row:nth-child(5) .ingredient-piece { z-index: 2; }
 .ingredient-row:nth-child(6) .ingredient-piece { z-index: 1; }
 .ingredient-piece { position: relative; will-change: transform; }
-.ingredient-piece svg { width: 100%; max-height: 108px; }
+.ingredient-piece svg, .ingredient-piece img { width: 100%; max-height: 120px; object-fit: contain; margin-inline: auto; filter: drop-shadow(0 12px 20px #1a070a52); }
 .ingredient-caption { display: block; background: #fff8eb; color: var(--color-wine); border-radius: 18px; border-left: 5px solid var(--color-yellow); padding: 13px 18px; box-shadow: 0 12px 28px #1a070a3b; transition: transform .25s var(--ease-out), box-shadow .25s var(--ease-out); }
 .ingredient-caption:hover { transform: translateX(4px); box-shadow: 0 16px 34px #1a070a4d; }
 .ingredient-caption h3 { font-family: var(--font-display); font-size: clamp(15px, 1.35vw, 20px); font-weight: 400; letter-spacing: -.03em; color: var(--color-red); margin-bottom: 3px; line-height: 1.12; }

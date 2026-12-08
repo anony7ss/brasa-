@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
@@ -233,7 +234,7 @@ export function IngredientStory({ full = false }: { full?: boolean }) {
       const elements = gsap.utils.toArray<HTMLElement>(".ingredient-piece", root.current);
       const captions = gsap.utils.toArray<HTMLElement>(".ingredient-caption", root.current);
       const star = root.current?.querySelector<HTMLElement>(".ingredient-star");
-      const closedOffsets = [226, 152, 66, -24, -112, -196];
+      const closedOffsets = [236, 156, 68, -22, -114, -198];
 
       elements.forEach((el, i) => {
         gsap.set(el, { y: closedOffsets[i] ?? (2.5 - i) * 76, scale: 1.04, rotation: 0 });
@@ -285,7 +286,7 @@ export function IngredientStory({ full = false }: { full?: boolean }) {
     mm.add("(max-width: 1023px)", () => {
       const elements = gsap.utils.toArray<HTMLElement>(".ingredient-piece", root.current);
       const captions = gsap.utils.toArray<HTMLElement>(".ingredient-caption", root.current);
-      const closedOffsets = [246, 152, 54, -44, -142, -238];
+      const closedOffsets = [262, 162, 58, -46, -150, -252];
 
       elements.forEach((el, i) => {
         gsap.set(el, { y: closedOffsets[i] ?? (2.5 - i) * 84, scale: 0.98 });
@@ -319,7 +320,16 @@ export function IngredientStory({ full = false }: { full?: boolean }) {
     <div className="ingredient-stack">
       {layers.map((layer) => (
         <div className="ingredient-row" key={layer.kind}>
-          <div className="ingredient-piece"><IngredientDrawing kind={layer.kind} /></div>
+          <div className="ingredient-piece">
+            <Image
+              src={`/images/ingredients/${layer.kind}.webp`}
+              alt={layer.name}
+              width={720}
+              height={340}
+              sizes="(max-width: 767px) 52vw, 28vw"
+              loading="eager"
+            />
+          </div>
           <div className="ingredient-caption"><h3>{layer.name}</h3><p>{layer.text}</p></div>
         </div>
       ))}
