@@ -233,7 +233,7 @@ export function IngredientStory({ full = false }: { full?: boolean }) {
       const elements = gsap.utils.toArray<HTMLElement>(".ingredient-piece", root.current);
       const captions = gsap.utils.toArray<HTMLElement>(".ingredient-caption", root.current);
       const star = root.current?.querySelector<HTMLElement>(".ingredient-star");
-      const closedOffsets = [196, 126, 50, -26, -104, -184];
+      const closedOffsets = [226, 152, 66, -24, -112, -196];
 
       elements.forEach((el, i) => {
         gsap.set(el, { y: closedOffsets[i] ?? (2.5 - i) * 76, scale: 1.04, rotation: 0 });
@@ -285,7 +285,7 @@ export function IngredientStory({ full = false }: { full?: boolean }) {
     mm.add("(max-width: 1023px)", () => {
       const elements = gsap.utils.toArray<HTMLElement>(".ingredient-piece", root.current);
       const captions = gsap.utils.toArray<HTMLElement>(".ingredient-caption", root.current);
-      const closedOffsets = [210, 126, 42, -42, -126, -210];
+      const closedOffsets = [246, 152, 54, -44, -142, -238];
 
       elements.forEach((el, i) => {
         gsap.set(el, { y: closedOffsets[i] ?? (2.5 - i) * 84, scale: 0.98 });
